@@ -3392,17 +3392,24 @@ async function toggleRobot(){
   showRobotNotice('Não foi possível confirmar o estado atual do robô. A alteração foi bloqueada para evitar uma ativação duplicada. Tente atualizar o painel.');
   return;
  }
- if(!wasRunning)button.textContent='CONFERINDO CONFIGURAÇÕES…';
  if(!wasRunning){
-  try{
-   const profile=await req('/api/automation/profile?panel_mode=strategies');
-   const risk=profile;
-   if(!profile.configured){
-    showRobotNotice('Configure e salve sua automação antes de ligar o robô.');
-    return;
-   }
-   pendingAccountMode=profile.account_mode;
-   if(profile.account_mode==='real'){
+  pendingAccountMode=currentStatus.configured_account_mode==='real'?'real':'demo';
+  // DEMO settings are already saved and are revalidated by the start endpoint.
+  // Avoid a duplicate profile request and review dialog on this low-risk path.
+  // REAL retains its explicit risk review immediately before the start command.
+  if(pendingAccountMode==='real'){
+   button.textContent='CONFERINDO CONFIGURAÇÕES…';
+   try{
+    const profile=await req('/api/automation/profile?panel_mode=strategies');
+    const risk=profile;
+    if(!profile.configured){
+     showRobotNotice('Configure e salve sua automação antes de ligar o robô.');
+     return;
+    }
+    if(profile.account_mode!=='real'){
+     showRobotNotice('O modo da conta mudou. Atualize o painel antes de ligar o robô.');
+     return;
+    }
     if(!risk.stop_loss||Number(risk.stop_loss)<Number(risk.stake)||risk.martingale||Number(risk.cycles)>0){
      showRobotNotice('Conta REAL exige Stop Loss de pelo menos uma entrada e Martingale/ciclos desativados.');
      return;
@@ -3412,23 +3419,24 @@ async function toggleRobot(){
      showRobotNotice('Conta REAL ainda não habilitada no servidor para compras automáticas.');
      return;
     }
-   }
-   if(!await askRobotStartConfirmation(profile,risk))return;
-  }catch(e){
-   showRobotNotice('Não foi possível conferir as configurações salvas: '+e.message+'. Nenhuma operação foi iniciada.');
-   return;
-  }finally{
-   // Restore the start button if no start request was sent.
-   if(button.dataset.startRequestSent!=='true'){
-    button.dataset.commandPending='false';
-    button.disabled=false;
-    button.textContent=buttonOriginalLabel;
+    if(!await askRobotStartConfirmation(profile,risk))return;
+   }catch(e){
+    showRobotNotice('Não foi possível conferir as configurações salvas: '+e.message+'. Nenhuma operação foi iniciada.');
+    return;
+   }finally{
+    // Restore the start button if no start request was sent.
+    if(button.dataset.startRequestSent!=='true'){
+     button.dataset.commandPending='false';
+     button.disabled=false;
+     button.textContent=buttonOriginalLabel;
+    }
    }
   }
  }
  button.dataset.commandPending='true';
  button.dataset.startRequestSent='true';
  button.disabled=true;
+ button.textContent=wasRunning?'DESLIGANDO NEXORA…':'LIGANDO NEXORA…';
  let confirmed=false;
  try{
    if(!wasRunning&&activePanelMode==='manual')throw Error('Nexora Manual está ativo. Desligue-o no painel Nexora Manual antes de iniciar Nexora Estratégias.');
