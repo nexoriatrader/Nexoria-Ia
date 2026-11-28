@@ -210,9 +210,11 @@ def test_dashboard_ignores_stale_status_after_loading_secondary_cards():
     assert "const status=await fetchStrategyStatus();" in refresh
 
 
-def test_risk_reset_confirmation_has_real_line_breaks():
+def test_risk_reset_confirmation_has_real_line_breaks_and_neutral_copy():
     html=load_ui()
-    assert "const message=`REINICIAR SESSÃO DE RISCO DEMO?\n\n" in html
+    assert "const message=`REINICIAR SESSÃO DE RISCO?\n\n" in html
+    assert "NÃO altera o saldo da conta." in html
+    assert "sessão de risco DEMO" not in html
     assert "Só é permitido sem contratos pendentes. Deseja continuar?`" in html
 
 

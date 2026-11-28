@@ -1977,7 +1977,7 @@ body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,
       <strong id="robotNoticeTitle"></strong>
       <p id="robotNoticeText"></p>
       <div id="robotNoticeOptions" hidden>
-        <p>O Stop Win ou Stop Loss encerrou o ciclo atual. Se decidir começar outro ciclo, reinicie explicitamente a sessão de risco DEMO; os limites salvos voltarão a valer a partir do resultado da nova sessão. Isso NÃO apaga histórico, resultados nem altera o saldo da Deriv. Você pode revisar suas proteções antes de ligar novamente.</p>
+        <p>O Stop Win ou Stop Loss encerrou o ciclo atual. Se decidir começar outro ciclo, reinicie explicitamente a sessão de risco; os limites salvos voltarão a valer a partir do resultado da nova sessão. Isso NÃO apaga histórico, resultados nem altera o saldo da conta. Você pode revisar suas proteções antes de ligar novamente.</p>
         <div class="actions"><button class="outline" type="button" onclick="go('robot-config','strategies')">REVISAR PROTEÇÕES</button><button class="outline" type="button" onclick="resetRiskSession()">REINICIAR SESSÃO PARA NOVO CICLO</button></div>
         <p class="helper">O reinício só é permitido com o robô desligado e sem contratos pendentes ou incertos. Depois, clique em Ligar quando quiser iniciar o novo ciclo.</p>
       </div>
@@ -2801,9 +2801,9 @@ async function loadRiskSession(){
 }
 async function resetRiskSession(){
  if(robotRunning){showRobotNotice('Desligue o robô antes de reiniciar a sessão.');return}
- const message=`REINICIAR SESSÃO DE RISCO DEMO?
+ const message=`REINICIAR SESSÃO DE RISCO?
 
-Isso zerará o resultado usado pelos Stop Win e Stop Loss da nova sessão. NÃO apaga o histórico, NÃO recupera perdas e NÃO altera o saldo da Deriv. Reiniciar repetidamente aumenta o risco de perda.
+Isso zerará o resultado usado pelos Stop Win e Stop Loss da nova sessão. NÃO apaga o histórico, NÃO recupera perdas e NÃO altera o saldo da conta. Reiniciar repetidamente aumenta o risco de perda.
 
 Só é permitido sem contratos pendentes. Deseja continuar?`;
  if(!window.confirm(message))return;
@@ -2811,7 +2811,7 @@ Só é permitido sem contratos pendentes. Deseja continuar?`;
    await req('/api/demo/risk-session/reset',{method:'POST',headers:{'Content-Type':'application/json'},
      body:JSON.stringify({confirm:'RESET_DEMO_RISK_SESSION',panel_mode:'strategies'})});
    await refreshDashboard();
-   showRobotNotice('Sessão de risco DEMO reiniciada. Histórico e saldo preservados. Configure os limites antes de ligar o robô.');
+   showRobotNotice('Sessão de risco reiniciada. Histórico e saldo preservados. Configure os limites antes de ligar o robô.');
  }catch(e){showRobotNotice('Não foi possível reiniciar a sessão: '+e.message)}
 }
 async function loadAutopilotReadiness(){
