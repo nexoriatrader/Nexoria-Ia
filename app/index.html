@@ -1649,15 +1649,6 @@ body:has(#dashboard:not(.hidden)) .nexora-logo-only .brand img{
 #cataloger .cataloger-command-kicker,#cataloger .cataloger-card-kicker{display:block;color:#7baac7;letter-spacing:.14em;font-size:10px;font-weight:900}
 #cataloger .cataloger-command-title{margin:6px 0 3px;font-size:clamp(23px,3vw,31px);line-height:1.1;letter-spacing:-.04em;color:#f0faff}
 #cataloger .cataloger-command-subtitle{margin:0;color:#a8ccdc;font-size:12px;line-height:1.45}
-#cataloger .cataloger-command-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#cataloger .cataloger-readonly-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #398a73;border-radius:999px;background:#123c36;padding:9px 12px;font-size:10px;font-weight:900;color:#a5f0cb;letter-spacing:.04em}
-#cataloger .cataloger-readonly-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px #ffffff14}
-#cataloger .cataloger-back-button{min-height:41px;padding:9px 13px;border-radius:12px;font-size:11px;font-weight:850}
-#cataloger .cataloger-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-#cataloger .cataloger-overview-item{min-width:0;padding:13px 15px;border:1px solid #33536a;border-radius:16px;background:linear-gradient(155deg,#162e43,#102135);box-shadow:inset 0 1px #ffffff08}
-#cataloger .cataloger-overview-label{display:flex;align-items:center;gap:8px;color:#97b5c9;font-size:10px;font-weight:800}
-#cataloger .cataloger-overview-label span{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#264f66;color:#a3e4f0;font-size:13px}
-#cataloger .cataloger-overview-item strong{display:block;margin-top:7px;color:#f3faff;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
 #cataloger .cataloger-panel-card{min-width:0;padding:20px;border:1px solid #315974;border-radius:21px;background:linear-gradient(146deg,#102b43,#091827 84%);box-shadow:0 18px 42px #02091238,inset 0 1px #abdfff10}
 #cataloger .cataloger-card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
 #cataloger .cataloger-card-heading h2{margin:5px 0 0;font-size:19px;letter-spacing:-.03em;color:#f0faff}
@@ -1705,7 +1696,7 @@ body:has(#dashboard:not(.hidden)) .nexora-logo-only .brand img{
 #cataloger .cataloger-disclaimer{margin:10px 0 0;color:#94adbc;font-size:10px;line-height:1.55}
 #cataloger button:focus-visible{outline:3px solid #a8eaff;outline-offset:2px}
 @media(max-width:760px){#cataloger .cataloger-command{padding:17px;border-radius:19px}#cataloger .cataloger-panel-card{padding:17px}}
-@media(max-width:650px){#cataloger.nx-cataloger-dashboard{padding-top:12px}#cataloger .cataloger-command{gap:13px;padding:15px}#cataloger .cataloger-command-mark{width:45px;height:45px;flex-basis:45px;border-radius:13px;font-size:23px}#cataloger .cataloger-command-title{font-size:25px}#cataloger .cataloger-command-actions{width:100%;justify-content:space-between}#cataloger .cataloger-overview-grid{grid-template-columns:1fr 1fr;gap:8px}#cataloger .cataloger-overview-item{padding:11px}#cataloger .cataloger-overview-item:last-child{grid-column:1/-1}#cataloger .cataloger-fields,#cataloger .cataloger-result-grid{grid-template-columns:1fr}#cataloger .cataloger-panel-card{padding:15px;border-radius:18px}#cataloger .cataloger-scan-actions{display:grid}#cataloger .cataloger-results-head{display:block}#cataloger .cataloger-results-head .outline{margin-top:10px;width:100%}}
+@media(max-width:650px){#cataloger.nx-cataloger-dashboard{padding-top:12px}#cataloger .cataloger-command{gap:13px;padding:15px}#cataloger .cataloger-command-mark{width:45px;height:45px;flex-basis:45px;border-radius:13px;font-size:23px}#cataloger .cataloger-command-title{font-size:25px}#cataloger .cataloger-fields,#cataloger .cataloger-result-grid{grid-template-columns:1fr}#cataloger .cataloger-panel-card{padding:15px;border-radius:18px}#cataloger .cataloger-scan-actions{display:grid}#cataloger .cataloger-results-head{display:block}#cataloger .cataloger-results-head .outline{margin-top:10px;width:100%}}
 #robot-config.manual-mode [data-strategy-only]{display:none!important}
 /* Nexora landing refresh: glass surfaces, editorial spacing and a product-first story. */
 body.marketing-mode{background:#060b14;color:#eff7ff}
@@ -2335,13 +2326,7 @@ body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,
       <span class="cataloger-command-mark" aria-hidden="true">⌕</span>
       <div><span class="cataloger-command-kicker">NEXORA · CATALOGADOR</span><h1 id="catalogerHeading" class="cataloger-command-title">Catalogador de Sinais</h1><p class="cataloger-command-subtitle">Encontre horários candidatos com base no histórico dos ativos.</p></div>
     </div>
-    <div class="cataloger-command-actions"><span class="cataloger-readonly-badge">SOMENTE ANÁLISE</span><button class="outline cataloger-back-button" type="button" onclick="go('dashboard')">← PAINEL</button></div>
   </header>
-  <div class="cataloger-overview-grid" aria-label="Resumo do Catalogador">
-    <div class="cataloger-overview-item"><span class="cataloger-overview-label"><span aria-hidden="true">◈</span> MERCADO</span><strong>Todos os ativos disponíveis</strong></div>
-    <div class="cataloger-overview-item"><span class="cataloger-overview-label"><span aria-hidden="true">◷</span> PERÍODO</span><strong>Até 60 dias de histórico</strong></div>
-    <div class="cataloger-overview-item"><span class="cataloger-overview-label"><span aria-hidden="true">✓</span> EXECUÇÃO</span><strong>Não envia operações</strong></div>
-  </div>
   <article class="cataloger-panel-card">
     <div class="cataloger-card-heading"><div><span class="cataloger-card-kicker">CONFIGURAÇÃO</span><h2>Parâmetros da análise</h2></div><span class="cataloger-card-icon" aria-hidden="true">⌘</span></div>
     <form id="catalogerForm" onsubmit="generateCataloger(event)">

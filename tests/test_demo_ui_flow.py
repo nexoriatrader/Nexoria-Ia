@@ -230,9 +230,12 @@ def test_cataloger_uses_compact_dashboard_cards_and_preserves_controls():
     cataloger=html.split('<section id="cataloger"',1)[1].split('<section id="robot-config"',1)[0]
     assert 'class="hidden nx-cataloger-dashboard"' in cataloger
     assert 'class="cataloger-command"' in cataloger
-    assert 'class="cataloger-overview-grid"' in cataloger
     assert 'class="cataloger-panel-card"' in cataloger
-    assert 'SOMENTE ANÁLISE' in cataloger
+    assert 'id="catalogerHeading"' in cataloger
+    assert 'Parâmetros da análise' in cataloger
+    for removed in ('SOMENTE ANÁLISE','← PAINEL','Todos os ativos disponíveis',
+                    'Até 60 dias de histórico','Não envia operações','cataloger-overview-grid'):
+        assert removed not in cataloger
     assert 'id="catalogerForm"' in cataloger
     for control in ("catalogerMarket","catalogerGranularity","catalogerTargetDay",
                     "catalogerLookback","catalogerTimezone","catalogerGenerateButton",
@@ -242,4 +245,4 @@ def test_cataloger_uses_compact_dashboard_cards_and_preserves_controls():
     assert "generateCataloger(event)" in cataloger
     assert "copyCatalogerList()" in cataloger
     assert "Viés histórico por horário" in cataloger
-    assert "cataloger-overview-grid{grid-template-columns:1fr 1fr" in html
+    assert "#cataloger .cataloger-fields,#cataloger .cataloger-result-grid{grid-template-columns:1fr}" in html
