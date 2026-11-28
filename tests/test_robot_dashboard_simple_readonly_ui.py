@@ -789,12 +789,15 @@ def test_premium_skin_only_adds_css_and_nonoperational_status_state():
     assert "wasRunning?'/api/autopilot/stop':'/api/autopilot/start'" in HTML
 
 
-def test_start_confirmation_omits_asset_lists_and_skips_catalogue_request():
-    """Market-selected assets and strategy direction stay automatic and hidden."""
+def test_demo_start_skips_duplicate_review_and_keeps_real_guard():
+    """DEMO posts its server confirmation directly; REAL still requires explicit review."""
     html = HTML
     code = "async function toggleRobot(){" + html.split(
         "async function toggleRobot(){", 1
     )[1].split("async function loadRealBalance(){", 1)[0]
+    assert "let currentStatus=null;" in code
+    assert "currentStatus=await reqWithReadTimeout('/api/status?panel_mode=strategies&fresh=true');" in code
+    assert "const currentStatus=await reqWithReadTimeout" not in code
     assert "const profile=await req('/api/automation/profile?panel_mode=strategies')" in code
     assert "const risk=profile" in code
     assert "if(!profile.configured)" in code
@@ -809,28 +812,41 @@ def test_start_confirmation_omits_asset_lists_and_skips_catalogue_request():
     assert "Lista de ativos" not in review
     assert "symbols.map(" not in review
     assert "profile.direction" not in review
-    assert "if(!wasRunning)button.textContent='CONFERINDO CONFIGURAÇÕES…';" in code
+    assert "if(pendingAccountMode==='real'){" in code
     assert "button.textContent=buttonOriginalLabel;" in code
     if not shutil.which("node"):
         return
-    # Shorten only the sandbox test, not the deployed UI.
     test_code = code
     runtime = r"""
 const notices=[],requests=[],modalCalls=[];
 const button={dataset:{},disabled:false,textContent:'LIGAR ROBÔ',setAttribute(){}};
 const $=id=>id==='robotButton'?button:{textContent:'',dataset:{}};
-let robotRunning=false,scenario='demo';
+let robotRunning=false,activePanelMode=null,scenario='demo';
 function showRobotNotice(msg){notices.push(msg);}
-async function refreshDashboard(){throw Error('Unexpected POST path');}
+async function refreshDashboard(){
+ const running=scenario==='demo';activePanelMode=running?'strategies':null;robotRunning=running;
+ button.textContent=running?'DESLIGAR NEXORA ESTRATÉGIAS':'LIGAR NEXORA ESTRATÉGIAS';
+ button.disabled=false;
+ return {running,active_panel_mode:activePanelMode,auto_buy_enabled:true};
+}
+async function reqWithReadTimeout(path){
+ requests.push(path);
+ if(path!=="/api/status?panel_mode=strategies&fresh=true")throw Error('Unexpected preflight: '+path);
+ return {running:false,active_panel_mode:null,configured_account_mode:scenario==='demo'?'demo':'real'};
+}
 async function req(path,opts={}){
-	 requests.push(path);
-	 if(path.startsWith('/api/status?panel_mode='))return {running:false,active_panel_mode:null};
-	 if(path==='/api/automation/profile?panel_mode=strategies'){
-  if(scenario==='bad_risk')throw Error('Unavailable');
-  return {configured:true,account_mode:scenario==='real'?'real':'demo',market:'derived',
-   stake:1,stop_loss:2,cycles:0,martingale:false};
+ requests.push(path);
+ if(path==='/api/automation/profile?panel_mode=strategies'){
+  return {configured:true,account_mode:'real',market:'derived',
+   stake:1,stop_loss:scenario==='bad_risk'?0.5:2,cycles:0,martingale:false};
  }
- if(path==='/healthz')return {real_orders_enabled:false};
+ if(path==='/healthz')return {real_orders_enabled:true};
+ if(path==='/api/autopilot/start'){
+  const payload=JSON.parse(opts.body||'{}');
+  if(payload.panel_mode!=='strategies'||payload.confirm!=='START_DEMO_AUTOPILOT')
+   throw Error('Missing server-side DEMO confirmation');
+  return {running:true};
+ }
  throw Error('Unexpected request: '+path);
 }
 async function askRobotStartConfirmation(profile,risk){
@@ -840,21 +856,29 @@ async function askRobotStartConfirmation(profile,risk){
     checks = r"""
 (async()=>{
  await toggleRobot();
- if(modalCalls.length!==1)throw Error('Confirmation did not open');
+ if(modalCalls.length!==0)throw Error('Duplicate DEMO confirmation unexpectedly opened');
+ if(requests.filter(p=>p==='/api/autopilot/start').length!==1)
+  throw Error('DEMO start POST was not sent exactly once');
  if(requests.some(p=>p.includes('/api/automation/catalogue?')))
   throw Error('Confirmation fetched an unnecessary asset catalogue');
  if(button.disabled||button.dataset.commandPending!=='false'
-    ||button.textContent!=='LIGAR ROBÔ')throw Error('Loading button not restored');
- scenario='bad_risk';await toggleRobot();
- if(modalCalls.length!==1)throw Error('Review opened on invalid configuration');
+    ||button.textContent!=='DESLIGAR NEXORA ESTRATÉGIAS')throw Error('Started state was not rendered');
+ robotRunning=false;activePanelMode=null;scenario='real';
+ button.textContent='LIGAR NEXORA ESTRATÉGIAS';
  scenario='real';await toggleRobot();
- if(modalCalls.length!==1)throw Error('REAL guard bypassed');
- if(!notices.some(s=>s.includes('Conta REAL ainda não habilitada')))
-  throw Error('Missing REAL safety notice');
- if(requests.some(p=>p.includes('/api/autopilot/')))
-  throw Error('Unexpected transaction request');
+ if(modalCalls.length!==1)throw Error('REAL review was not shown');
+ if(requests.filter(p=>p==='/api/autopilot/start').length!==1)
+  throw Error('REAL POST was sent after review was declined');
+ robotRunning=false;activePanelMode=null;scenario='bad_risk';
+ button.textContent='LIGAR NEXORA ESTRATÉGIAS';
+ await toggleRobot();
+ if(modalCalls.length!==1)throw Error('Review opened despite invalid REAL risk settings');
+ if(requests.filter(p=>p==='/api/autopilot/start').length!==1)
+  throw Error('Invalid REAL settings reached the start POST');
+ if(!notices.some(s=>s.includes('Conta REAL exige Stop Loss')))
+  throw Error('Missing REAL risk notice');
 })().catch(e=>{console.error(e);process.exitCode=1;});
-"""
+    """
     result = subprocess.run(
         ["node", "-e", runtime + test_code + checks],
         capture_output=True, text=True, timeout=15, check=False,
@@ -952,6 +976,6 @@ def test_stale_status_is_never_confirmed_and_commands_require_fresh_read():
     robot_action = HTML.split("async function toggleRobot(){", 1)[1].split(
         "async function loadRealBalance(){", 1
     )[0]
-    assert "req('/api/status?panel_mode=strategies&fresh=true')" in robot_action
+    assert "reqWithReadTimeout('/api/status?panel_mode=strategies&fresh=true')" in robot_action
     assert "status.status_is_stale||" in HTML
     assert "const status=await req('/api/status?panel_mode=manual&fresh=true')" in HTML

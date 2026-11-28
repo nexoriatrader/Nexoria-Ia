@@ -3408,6 +3408,7 @@ async function toggleRobot(){
  let wasRunning=robotRunning;
  const displayedRunning=robotRunning;
  let pendingAccountMode='demo';
+ let currentStatus=null;
  const buttonOriginalLabel=button.textContent;
  button.dataset.commandPending='true';
  button.disabled=true;
@@ -3415,7 +3416,7 @@ async function toggleRobot(){
  try{
   // This is a read-only preflight. A timeout fails closed; start/stop POSTs
   // intentionally have no client-side timeout or automatic retry.
-  const currentStatus=await reqWithReadTimeout('/api/status?panel_mode=strategies&fresh=true');
+  currentStatus=await reqWithReadTimeout('/api/status?panel_mode=strategies&fresh=true');
   robotStatusConfirmed=true;
   activePanelMode=currentStatus.active_panel_mode||null;
   if(activePanelMode==='manual'||(currentStatus.running&&!activePanelMode)){
