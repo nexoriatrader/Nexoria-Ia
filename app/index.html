@@ -3240,7 +3240,7 @@ async function refreshDashboard(){
    const available=Boolean(status.auto_buy_enabled);
    $('robotState').textContent=status.status_is_stale?'ESTADO NÃO CONFIRMADO':robotRunning?'ESTRATÉGIAS ATIVO':activePanelMode==='manual'?'NEXORA MANUAL ATIVO':status.running&&!activePanelMode?'ATIVO · PAINEL NÃO IDENTIFICADO':status.interrupted_after_restart?'INTERROMPIDO':available?'PRONTO':'INDISPONÍVEL';
    $('robotState').dataset.visualState=status.status_is_stale?'unknown':robotRunning?'active':status.interrupted_after_restart?'interrupted':available?'ready':'unavailable';
-   $('robotMessage').textContent=status.status_is_stale?'Aguardando uma nova leitura. O último estado não está confirmado e a ativação está bloqueada.':activePanelMode==='manual'?'Nexora Manual está ativo. Estratégias não pode operar simultaneamente.':status.running&&!activePanelMode?'Execução ativa; painel de origem não confirmado.':'Nexora Estratégias · '+(status.reason||'Aguardando oportunidades no mercado');
+   $('robotMessage').textContent=status.status_is_stale?'Aguardando uma nova leitura. O último estado não está confirmado e a ativação está bloqueada.':activePanelMode==='manual'?'Nexora Manual mantém uma sessão, fila ou operação pendente. Finalize ou desagende antes de iniciar Estratégias.':status.running&&!activePanelMode?'Execução ativa; painel de origem não confirmado.':'Nexora Estratégias · '+(status.reason||'Aguardando oportunidades no mercado');
    const liveCard=$('robotLiveCard');
    liveCard.classList.toggle('offline',!robotRunning||status.status_is_stale);
    $('robotLiveLabel').textContent=status.status_is_stale?'ESTADO NÃO CONFIRMADO':robotRunning?'ROBÔ ONLINE':'ROBÔ OFFLINE';
@@ -3264,7 +3264,7 @@ async function refreshDashboard(){
    $('volScheduleStatus').textContent=forexSelected?'EM ESPERA':'SELECIONADO';
    $('forexScheduleDot').classList.toggle('active',forexSelected);
    $('volScheduleDot').classList.toggle('active',!forexSelected);
-   $('robotButton').textContent=status.status_is_stale?'ESTADO NÃO CONFIRMADO':robotRunning?'DESLIGAR NEXORA ESTRATÉGIAS':activePanelMode==='manual'?'NEXORA MANUAL ESTÁ ATIVO':status.running&&!activePanelMode?'ESTADO DO PAINEL ATIVO NÃO CONFIRMADO':'LIGAR NEXORA ESTRATÉGIAS';
+   $('robotButton').textContent=status.status_is_stale?'ESTADO NÃO CONFIRMADO':robotRunning?'DESLIGAR NEXORA ESTRATÉGIAS':activePanelMode==='manual'?'NEXORA MANUAL · PENDENTE':status.running&&!activePanelMode?'ESTADO DO PAINEL ATIVO NÃO CONFIRMADO':'LIGAR NEXORA ESTRATÉGIAS';
    $('robotButton').dataset.visualState=status.status_is_stale?'unknown':robotRunning?'active':activePanelMode==='manual'?'blocked':'inactive';
    $('robotButton').disabled=status.status_is_stale||(!robotRunning&&(!available||activePanelMode==='manual'||(status.running&&!activePanelMode)))||$('robotButton').dataset.commandPending==='true';
    $('robotButton').setAttribute('aria-disabled',String($('robotButton').disabled));
@@ -3419,8 +3419,11 @@ async function toggleRobot(){
   robotStatusConfirmed=true;
   activePanelMode=currentStatus.active_panel_mode||null;
   if(activePanelMode==='manual'||(currentStatus.running&&!activePanelMode)){
-   button.dataset.commandPending='false';button.disabled=true;
-   showRobotNotice(activePanelMode==='manual'?'Nexora Manual está ativo. Para evitar sobreposição, Nexora Estratégias não pode ser iniciado nem desligado por este painel.':'Há uma execução ativa, mas o servidor não identificou o painel. Nenhuma alteração foi enviada.');
+   button.dataset.commandPending='false';button.dataset.startRequestSent='false';
+   button.textContent=activePanelMode==='manual'?'NEXORA MANUAL TEM FILA/EXECUÇÃO PENDENTE':'ESTADO DO PAINEL ATIVO NÃO CONFIRMADO';
+   button.disabled=true;
+   button.setAttribute('aria-disabled','true');
+   showRobotNotice(activePanelMode==='manual'?'Nexora Manual mantém uma sessão, fila ou operação pendente. Finalize ou desagende essa sessão antes de iniciar Nexora Estratégias.':'Há uma execução ativa, mas o servidor não identificou o painel. Nenhuma alteração foi enviada.');
    return;
   }
   wasRunning=Boolean(currentStatus.running&&activePanelMode==='strategies');
@@ -3485,7 +3488,7 @@ async function toggleRobot(){
  button.dataset.startRequestSent='true';
  button.disabled=true;
  button.textContent=wasRunning?'DESLIGANDO NEXORA…':'LIGANDO NEXORA…';
- let confirmed=false;
+ let confirmed=false,panelConflict=false;
  try{
    if(!wasRunning&&activePanelMode==='manual')throw Error('Nexora Manual está ativo. Desligue-o no painel Nexora Manual antes de iniciar Nexora Estratégias.');
    await req(wasRunning?'/api/autopilot/stop':'/api/autopilot/start',
@@ -3498,7 +3501,10 @@ async function toggleRobot(){
    // is ambiguous: the server might have accepted the command already.
    const networkError=e instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(e.message||'');
    if(!networkError){
-     if(e.status===409){showRobotNotice(e.message)}
+     if(e.status===409){
+      panelConflict=/Nexora Manual|painel/i.test(e.message||'');
+      showRobotNotice(e.message)
+     }
      else{
       const status=await refreshDashboard();
       const strategyStillRunning=Boolean(status&&status.running&&status.active_panel_mode==='strategies');
@@ -3522,9 +3528,12 @@ async function toggleRobot(){
    button.dataset.commandPending='false';
    button.dataset.startRequestSent='false';
    const status=await refreshDashboard();
-   if(confirmed || (status && status.running!==wasRunning))showRobotNotice('');
-   if(status)button.disabled=!status.running&&!status.auto_buy_enabled;
-   else button.disabled=true;
+   if(confirmed || (!panelConflict&&status&&status.running!==wasRunning))showRobotNotice('');
+   if(status){
+    button.disabled=Boolean(status.status_is_stale||status.active_panel_mode==='manual'||
+      (status.running&&!status.active_panel_mode)||(!status.running&&!status.auto_buy_enabled));
+    button.setAttribute('aria-disabled',String(button.disabled));
+   }else{button.disabled=true;button.setAttribute('aria-disabled','true')}
  }
 }
 async function loadRealBalance(){

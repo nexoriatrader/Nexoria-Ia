@@ -130,6 +130,47 @@ def test_restart_clears_orphaned_strategy_leases_for_demo_and_real(tmp_path,monk
         cleanup(engine)
 
 
+def test_restart_pauses_idle_manual_session_and_releases_lease(tmp_path,monkeypatch):
+    client,factory,engine,uid=prepare(tmp_path,monkeypatch)
+    try:
+        with factory() as s:
+            lease=s.get(db.AutomationExecutionState,uid)
+            lease.active_panel_mode='manual'
+            lease.account_mode='demo'
+            s.add(db.ManualSignalRun(user_id=uid,session_number=1,status='RUNNING',account_mode='demo'))
+            s.commit()
+        main.autopilot_enabled.add(uid)
+
+        main.pause_manual_sessions_after_restart()
+
+        with factory() as s:
+            run=s.get(db.ManualSignalRun,uid)
+            lease=s.get(db.AutomationExecutionState,uid)
+            assert run.status=='PAUSED'
+            assert lease.active_panel_mode is None and lease.account_mode is None
+        assert uid not in main.autopilot_enabled
+
+        with factory() as s:
+            lease=s.get(db.AutomationExecutionState,uid)
+            lease.active_panel_mode='manual'
+            lease.account_mode='demo'
+            s.add(db.ManualSignal(user_id=uid,session_number=1,capacity_slot=1,line_number=1,
+                raw_line='M15 EURUSD 23:00 CALL',market='forex',timezone_name='UTC',
+                local_date='2026-11-28',local_time='23:00',scheduled_at=db.utcnow(),
+                symbol='frxEURUSD',direction='CALL',duration_minutes=15,status='SCHEDULED',
+                request_key='manual-pending-restart-preserved'))
+            s.commit()
+        main.pause_manual_sessions_after_restart()
+        with factory() as s:
+            lease=s.get(db.AutomationExecutionState,uid)
+            queued=s.query(db.ManualSignal).filter_by(status='SCHEDULED').one()
+            assert lease.active_panel_mode=='manual'
+            assert queued.request_key=='manual-pending-restart-preserved'
+    finally:
+        main.autopilot_enabled.discard(uid)
+        cleanup(engine)
+
+
 def test_safety_stop_releases_strategy_lease_and_allows_profile_edit(tmp_path,monkeypatch):
     client,factory,engine,uid=prepare(tmp_path,monkeypatch,stop_loss='2.00')
     monkeypatch.setattr(main,'featured_instruments_by_group',AsyncMock(return_value=[

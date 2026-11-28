@@ -1339,6 +1339,8 @@ def pause_manual_sessions_after_restart():
     with db.SessionLocal() as session:
         rows=session.scalars(select(db.ManualSignalRun).where(db.ManualSignalRun.status=='RUNNING')).all()
         for run in rows:
+            autopilot_enabled.discard(run.user_id)
+            real_runtime.running.discard(run.user_id)
             run.status='PAUSED';run.pause_reason='Processo reiniciado; fila preservada sem rearmar automaticamente';run.paused_at=db.utcnow()
             claimed=session.scalars(select(db.ManualSignal).where(db.ManualSignal.user_id==run.user_id,
                 db.ManualSignal.session_number==run.session_number,db.ManualSignal.status=='CLAIMED')).all()
@@ -1358,7 +1360,17 @@ def pause_manual_sessions_after_restart():
                 else:
                     sig.status='FAILED';sig.ledger_order_id=order.id;sig.ledger_mode=run.account_mode
                     sig.reason='Tentativa encerrada sem compra';sig.capacity_slot=None
-        if rows:session.commit()
+        manual_lease_ids=session.scalars(select(db.AutomationExecutionState.user_id).where(
+            db.AutomationExecutionState.active_panel_mode=='manual')).all()
+        for uid in manual_lease_ids:
+            autopilot_enabled.discard(uid)
+            lease=session.get(db.AutomationExecutionState,uid)
+            if lease and lease.account_mode=='real':
+                real_runtime.running.discard(uid)
+            # Keep the lease if scheduled/unknown signals or unsettled orders remain.
+            _release_panel(session,uid,'manual')
+        if rows or manual_lease_ids:session.commit()
+        for uid in manual_lease_ids:invalidate_status_cache(uid)
 
 @asynccontextmanager
 async def lifespan(app):
