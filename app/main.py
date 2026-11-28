@@ -362,19 +362,33 @@ def disarm_autopilot(uid:int, reason:str):
 
 
 def pause_demo_autopilot_after_restart():
-    """Revoke DEMO run consent at boot; a user must explicitly activate again."""
+    """Revoke DEMO resume intent and clear strategy leases after process restart."""
     autopilot_enabled.clear()
     automation_scan_progress.clear()
     with db.SessionLocal() as sess:
         run_ids=sess.scalars(select(db.RobotRun.user_id)).all()
         consent_ids=sess.scalars(select(db.AutoPilotResumeConsent.user_id)).all()
-        for uid in set(run_ids)|set(consent_ids):
-            autopilot_reasons[uid]='Execução interrompida após reinício; reative manualmente no painel'
+        strategy_lease_ids=sess.scalars(select(db.AutomationExecutionState.user_id).where(
+            db.AutomationExecutionState.active_panel_mode=='strategies')).all()
+        affected_ids=set(run_ids)|set(consent_ids)|set(strategy_lease_ids)
+        for uid in affected_ids:
+            restart_reason='Execução interrompida após reinício; reative manualmente no painel'
+            autopilot_reasons[uid]=restart_reason
             consent=sess.get(db.AutoPilotResumeConsent,uid)
             if consent:
                 sess.delete(consent)
+            lease=sess.get(db.AutomationExecutionState,uid)
+            if lease and lease.active_panel_mode=='strategies':
+                if lease.account_mode=='real':
+                    real_consent=sess.get(db.RealRobotConsent,uid)
+                    if real_consent and real_consent.revoked_at is None:
+                        real_consent.revoked_at=db.utcnow()
+                    real_runtime.reasons[uid]=restart_reason
+                _release_panel(sess,uid,'strategies',force=True)
         sess.commit()
-    log.info('DEMO AutoPilot left disarmed after process restart; explicit activation is required')
+        for uid in affected_ids:
+            invalidate_status_cache(uid)
+    log.info('Strategy panel leases cleared after process restart; explicit activation is required')
 
 
 def v2_symbol_recovery(sess,user,orders,plan,cycle_cfg,batch,panel_profile=None):

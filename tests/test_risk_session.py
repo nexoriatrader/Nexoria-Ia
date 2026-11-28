@@ -103,6 +103,33 @@ def test_reset_revokes_durable_resume_intent(tmp_path,monkeypatch):
         cleanup(engine)
 
 
+def test_restart_clears_orphaned_strategy_leases_for_demo_and_real(tmp_path,monkeypatch):
+    client,factory,engine,uid=prepare(tmp_path,monkeypatch)
+    try:
+        with factory() as s:
+            lease=s.get(db.AutomationExecutionState,uid)
+            lease.active_panel_mode='strategies'
+            lease.account_mode='demo'
+            s.commit()
+        main.pause_demo_autopilot_after_restart()
+        with factory() as s:
+            lease=s.get(db.AutomationExecutionState,uid)
+            assert lease.active_panel_mode is None and lease.account_mode is None
+            lease.active_panel_mode='strategies'
+            lease.account_mode='real'
+            s.add(db.RealRobotConsent(user_id=uid,account_id='R9001',max_stake='2.00',
+                stop_loss='10.00',panel_mode='strategies'))
+            s.commit()
+        main.pause_demo_autopilot_after_restart()
+        with factory() as s:
+            lease=s.get(db.AutomationExecutionState,uid)
+            consent=s.get(db.RealRobotConsent,uid)
+            assert lease.active_panel_mode is None and lease.account_mode is None
+            assert consent.revoked_at is not None
+    finally:
+        cleanup(engine)
+
+
 def test_safety_stop_releases_strategy_lease_and_allows_profile_edit(tmp_path,monkeypatch):
     client,factory,engine,uid=prepare(tmp_path,monkeypatch,stop_loss='2.00')
     monkeypatch.setattr(main,'featured_instruments_by_group',AsyncMock(return_value=[
