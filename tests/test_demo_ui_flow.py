@@ -223,3 +223,23 @@ def test_header_has_official_broker_access_instead_of_demo_badge():
     assert "ACESSAR CORRETORA" in html
     assert 'id="primaryNavigation"' in html
     assert 'id="robotButton"' in html
+
+
+def test_cataloger_uses_compact_dashboard_cards_and_preserves_controls():
+    html=load_ui()
+    cataloger=html.split('<section id="cataloger"',1)[1].split('<section id="robot-config"',1)[0]
+    assert 'class="hidden nx-cataloger-dashboard"' in cataloger
+    assert 'class="cataloger-command"' in cataloger
+    assert 'class="cataloger-overview-grid"' in cataloger
+    assert 'class="cataloger-panel-card"' in cataloger
+    assert 'SOMENTE ANÁLISE' in cataloger
+    assert 'id="catalogerForm"' in cataloger
+    for control in ("catalogerMarket","catalogerGranularity","catalogerTargetDay",
+                    "catalogerLookback","catalogerTimezone","catalogerGenerateButton",
+                    "catalogerCancelButton","catalogerProgress","catalogerFeedback",
+                    "catalogerSignalCards","catalogerExportText"):
+        assert f'id="{control}"' in cataloger
+    assert "generateCataloger(event)" in cataloger
+    assert "copyCatalogerList()" in cataloger
+    assert "Viés histórico por horário" in cataloger
+    assert "cataloger-overview-grid{grid-template-columns:1fr 1fr" in html
