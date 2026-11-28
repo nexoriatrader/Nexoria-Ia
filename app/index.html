@@ -3926,6 +3926,8 @@ function renderOrders(){
  }
 }
 let automationSelected=new Set(),automationProfileSaved=false,automationMarketRequest=0;
+let automationFormRevision=0,automationProfileLoadId=0,automationProfileLoading=false;
+let automationProfileLoadingStates=null;
 let manualProfileMode=false;
 let configurationPanelMode='strategies';
 let activePanelMode=null;
@@ -4082,10 +4084,16 @@ async function applyAutomationPreset(mode){
  const conservative=mode==='conservative';
  autoPresetApplying=true;
  const initialMode=automationRadio('autoMode');
+ const initialFormRevision=automationFormRevision;
  try{
   setAutomationPresetMode(mode,conservative?'Consultando o saldo para calcular 5% de Stop Win e 3% de Stop Loss...':
    'Arriscada · sem stops e Martingale com até 2 tentativas. Ciclos são uma alternativa.');
   const balance=await presetBalance();
+  if(automationFormRevision!==initialFormRevision){
+   automationProfileSaved=false;
+   setAutomationPresetMode('custom','Suas alterações foram mantidas. O perfil automático não foi aplicado porque você mudou opções durante a consulta. Se quiser, selecione o perfil novamente.');
+   return;
+  }
   if(automationRadio('autoMode')!==initialMode){
    setAutomationPresetMode('custom','A conta mudou. Selecione novamente o perfil desejado.');
    return;
@@ -4186,6 +4194,7 @@ function validateAutomationSettings(){
 }
 document.querySelectorAll('#robot-config input,#robot-config select').forEach(field=>{
  for(const eventName of ['input','change'])field.addEventListener(eventName,()=>{
+  automationFormRevision++;
   clearAutomationInvalid(field.id);
   if(field.name==='autoMarket')clearAutomationInvalid('autoMarket');
  });
@@ -4317,13 +4326,41 @@ function renderAutomationSummary(){
   'Opções avançadas: '+advanced
  ].join('\n');
 }
+function setAutomationProfileLoading(loading){
+ const card=$('automationConfigCard');
+ if(!card)return;
+ const controls=[...card.querySelectorAll('input,select,button')];
+ if(loading){
+  if(!automationProfileLoadingStates)
+   automationProfileLoadingStates=new Map(controls.map(control=>[control,control.disabled]));
+  automationProfileLoading=true;
+  card.setAttribute('aria-busy','true');
+  controls.forEach(control=>{control.disabled=true});
+  $('autoConfigFeedback').textContent='Carregando suas preferências salvas. Aguarde...';
+  return;
+ }
+ if(!automationProfileLoadingStates)return;
+ for(const control of controls){
+  if(automationProfileLoadingStates.has(control))
+   control.disabled=automationProfileLoadingStates.get(control);
+ }
+ automationProfileLoadingStates=null;
+ automationProfileLoading=false;
+ card.removeAttribute('aria-busy');
+ if(operationMode()!=='manual')syncAutomationStrategyChoices();
+}
 async function loadAutomationProfile(){
  const feedback=$('autoConfigFeedback');
+ const loadId=++automationProfileLoadId;
+ const isCurrentLoad=()=>loadId===automationProfileLoadId;
+ setAutomationProfileLoading(true);
  try{
   const panelMode=configurationPanelMode;
   const profile=await req('/api/automation/profile?panel_mode='+encodeURIComponent(panelMode));
+  if(!isCurrentLoad())return;
   setAutomationRadio('autoMode',profile.account_mode||'demo');
   await changeAutomationAccount(profile.real_account_id);
+  if(!isCurrentLoad())return;
   $('autoExpiry').value=String(profile.expiry_minutes??0);
   $('autoPayout').value=String(profile.min_payout_pct??88);
   $('autoStake').value=profile.stake??'0.50';
@@ -4347,7 +4384,7 @@ async function loadAutomationProfile(){
   const selectedMarket=profile.market==='volatility'?'derived':(profile.market||'derived');
   const requestId=++automationMarketRequest;
   const catalogue=await req('/api/automation/catalogue?market='+encodeURIComponent(selectedMarket));
-  if(requestId!==automationMarketRequest)return;
+  if(!isCurrentLoad()||requestId!==automationMarketRequest)return;
   automationSelected=new Set((catalogue.items||[]).map(item=>item.symbol));
   toggleAutomationProgressions();
   automationProfileSaved=Boolean(profile.configured);
@@ -4357,7 +4394,8 @@ async function loadAutomationProfile(){
    'Personalizada · configuração carregada para edição.');
   feedback.textContent=profile.configured?'Configuração carregada. Ativos e direção são determinados automaticamente. Salve após alterar suas preferências.':
    automationSelected.size+' ativos disponíveis serão selecionados automaticamente neste mercado. Revise e salve sua automação.';
- }catch(e){feedback.textContent='Configurador indisponível: '+e.message}
+ }catch(e){if(isCurrentLoad())feedback.textContent='Configurador indisponível: '+e.message}
+ finally{if(isCurrentLoad())setAutomationProfileLoading(false)}
 }
 async function saveAutomationProfile(){
  const feedback=$('autoConfigFeedback'),button=$('autoSaveButton');

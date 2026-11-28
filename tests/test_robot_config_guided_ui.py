@@ -252,6 +252,138 @@ def test_review_explains_existing_parameters_without_saving_automatically():
     assert "].join('\\n');" in summary
 
 
+def test_profile_loading_locks_controls_until_async_hydration_finishes():
+    helper = SOURCE.split("function setAutomationProfileLoading(loading){", 1)[1].split(
+        "async function loadAutomationProfile(){", 1
+    )[0]
+    loader = SOURCE.split("async function loadAutomationProfile(){", 1)[1].split(
+        "async function saveAutomationProfile(){", 1
+    )[0]
+    assert loader.index("setAutomationProfileLoading(true)") < loader.index(
+        "await req('/api/automation/profile?panel_mode='")
+    assert "if(!isCurrentLoad())return;" in loader
+    script = "function setAutomationProfileLoading(loading){" + helper
+    runtime = r"""
+let automationProfileLoading=false,automationProfileLoadingStates=null;
+let configurationPanelMode='strategies',syncCount=0;
+const controls=[{disabled:false},{disabled:true},{disabled:false}];
+const attrs=new Set();
+const card={querySelectorAll(){return controls},setAttribute(k){attrs.add(k)},
+ removeAttribute(k){attrs.delete(k)}};
+const feedback={textContent:''};
+const $=id=>id==='automationConfigCard'?card:feedback;
+const operationMode=()=>configurationPanelMode;
+function syncAutomationStrategyChoices(){syncCount++}
+"""
+    checks = r"""
+setAutomationProfileLoading(true);
+if(!controls.every(control=>control.disabled))throw Error('controls were not locked');
+if(!attrs.has('aria-busy')||!feedback.textContent.includes('Carregando'))
+ throw Error('loading state was not announced');
+setAutomationProfileLoading(false);
+if(controls[0].disabled||!controls[1].disabled||controls[2].disabled)
+ throw Error('previous disabled states were not restored');
+if(attrs.has('aria-busy')||automationProfileLoading||automationProfileLoadingStates!==null)
+ throw Error('loading state was not cleared');
+if(syncCount!==1)throw Error('market-specific controls were not refreshed');
+"""
+    result = subprocess.run(
+        ["node", "-e", runtime + script + checks],
+        capture_output=True, text=True, timeout=15, check=False,
+    )
+    assert result.returncode == 0, result.stderr
+
+
+def test_async_preset_does_not_overwrite_edits_made_during_balance_lookup():
+    preset = SOURCE.split("async function applyAutomationPreset(mode){", 1)[1].split(
+        "document.querySelectorAll('#robot-config input,#robot-config select').forEach", 1
+    )[0]
+    script = "async function applyAutomationPreset(mode){" + preset
+    runtime = r"""
+let automationFormRevision=0,automationProfileSaved=true;
+let autoPresetApplying=false,autoPresetMode='custom';
+const radios={autoMode:'demo',autoStrategy:'pulso_v2'};
+const nodes={autoStake:{value:'1.00'},autoWin:{value:'2.00'},autoLoss:{value:'3.00'},
+ autoPayout:{value:'88'},autoMg:{checked:false},autoGales:{value:'1'},
+ autoMultiplier:{value:'2.00'},autoCycles:{value:'0'},autoCycleMultiplier:{value:'2.00'}};
+const $=id=>nodes[id];
+const automationRadio=name=>radios[name];
+const setAutomationRadio=(name,value)=>{radios[name]=value};
+let resolveBalance;
+const presetBalance=()=>new Promise(resolve=>{resolveBalance=resolve});
+const setAutomationPresetMode=(mode,notice)=>{autoPresetMode=mode;lastNotice=notice};
+let lastNotice='';
+const toggleAutomationProgressions=()=>{};
+const clearAutomationErrors=()=>{};
+const renderAutomationSummary=()=>{};
+const presetMoney=value=>Number(value).toFixed(2);
+const money=value=>String(value);
+"""
+    checks = r"""
+(async()=>{
+ const pending=applyAutomationPreset('conservative');
+ radios.autoMarket='forex';radios.autoStrategy='trend';nodes.autoStake.value='7.00';
+ automationFormRevision++;
+ resolveBalance(1000);
+ await pending;
+ if(radios.autoMarket!=='forex'||radios.autoStrategy!=='trend')
+  throw Error('user market or strategy selection was overwritten');
+ if(nodes.autoStake.value!=='7.00')throw Error('user-edited stake was overwritten');
+ if(autoPresetMode!=='custom'||automationProfileSaved)
+  throw Error('stale preset was marked as applied/saved');
+ if(!lastNotice.includes('alterações foram mantidas'))
+  throw Error('user was not told that the preset was cancelled');
+})().catch(error=>{console.error(error);process.exitCode=1});
+"""
+    result = subprocess.run(
+        ["node", "-e", runtime + script + checks],
+        capture_output=True, text=True, timeout=15, check=False,
+    )
+    assert result.returncode == 0, result.stderr
+
+
+def test_profile_save_payload_uses_the_market_and_strategy_selected_in_the_wizard():
+    save = SOURCE.split("async function saveAutomationProfile(){", 1)[1].split(
+        "const MANUAL_SIGNAL_API=", 1
+    )[0]
+    script = "async function saveAutomationProfile(){" + save
+    runtime = r"""
+let configurationPanelMode='strategies',automationProfileSaved=false;
+let autoPresetMode='custom',activePanelMode=null,savedPayload=null;
+const radios={autoMode:'demo',autoMarket:'forex',autoStrategy:'fx_pullback_m15'};
+const nodes={autoConfigFeedback:{textContent:''},autoSaveButton:{disabled:false},
+ autoStake:{value:'3.25'},autoWin:{value:'12.00'},autoLoss:{value:'7.00'},
+ autoPayout:{value:'90'},autoExpiry:{value:'15'},autoMg:{checked:false},
+ autoCycles:{value:'0'},autoGales:{value:'0'},autoMultiplier:{value:'2.00'},
+ autoCycleMultiplier:{value:'2.00'},autoRealAccount:{value:''}};
+const $=id=>nodes[id];
+const automationRadio=name=>radios[name];
+const operationMode=()=>configurationPanelMode==='manual'?'manual':'strategies';
+const validateAutomationSettings=()=>true;
+const renderAutomationSummary=()=>{};
+const fail=()=>{};const go=()=>{};
+async function req(path,options={}){
+ if(path.startsWith('/api/status?'))return {running:false,active_panel_mode:null};
+ if(path==='/api/automation/profile'){savedPayload=JSON.parse(options.body);return {saved:true};}
+ throw Error('unexpected path '+path);
+}
+"""
+    checks = r"""
+(async()=>{
+ await saveAutomationProfile();
+ if(savedPayload.market!=='forex'||savedPayload.strategy!=='fx_pullback_m15')
+  throw Error('selected market/strategy were replaced by defaults');
+ if(savedPayload.expiry_minutes!==15)
+  throw Error('selected Forex strategy did not retain M15');
+})().catch(error=>{console.error(error);process.exitCode=1});
+"""
+    result = subprocess.run(
+        ["node", "-e", runtime + script + checks],
+        capture_output=True, text=True, timeout=15, check=False,
+    )
+    assert result.returncode == 0, result.stderr
+
+
 def test_manual_mode_reuses_risk_settings_but_skips_strategy_asset_steps():
     panel = config_source()
     assert 'name="operationMode"' not in panel
