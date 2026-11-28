@@ -1,4 +1,6 @@
 """Risk-session reset preserves official ledger and requires an idle, authenticated bot."""
+from unittest.mock import AsyncMock
+
 from app import db,main
 from test_demopilot import prepare,cleanup
 
@@ -83,6 +85,9 @@ def test_reset_revokes_durable_resume_intent(tmp_path,monkeypatch):
         with factory() as s:
             s.add(db.RobotRun(user_id=uid,after_order_id=0))
             s.add(db.AutoPilotResumeConsent(user_id=uid))
+            lease=s.get(db.AutomationExecutionState,uid)
+            lease.active_panel_mode='strategies'
+            lease.account_mode='demo'
             s.commit()
         result=client.post('/api/demo/risk-session/reset',
             json={'confirm':'RESET_DEMO_RISK_SESSION','panel_mode':'strategies'})
@@ -90,7 +95,44 @@ def test_reset_revokes_durable_resume_intent(tmp_path,monkeypatch):
         with factory() as s:
             assert s.get(db.RobotRun,uid) is None
             assert s.get(db.AutoPilotResumeConsent,uid) is None
+            lease=s.get(db.AutomationExecutionState,uid)
+            assert lease.active_panel_mode is None and lease.account_mode is None
         main.pause_demo_autopilot_after_restart()
         assert uid not in main.autopilot_enabled
+    finally:
+        cleanup(engine)
+
+
+def test_safety_stop_releases_strategy_lease_and_allows_profile_edit(tmp_path,monkeypatch):
+    client,factory,engine,uid=prepare(tmp_path,monkeypatch,stop_loss='2.00')
+    monkeypatch.setattr(main,'featured_instruments_by_group',AsyncMock(return_value=[
+        {'symbol':'1HZ100V','name':'Volatility 100 (1s)','group':'derived'},
+    ]))
+    try:
+        with factory() as s:
+            s.add(db.RobotRun(user_id=uid,after_order_id=0))
+            s.add(db.AutoPilotResumeConsent(user_id=uid))
+            lease=s.get(db.AutomationExecutionState,uid)
+            lease.active_panel_mode='strategies'
+            lease.account_mode='demo'
+            s.commit()
+        main.autopilot_enabled.add(uid)
+
+        main.disarm_autopilot(uid,'Stop Win atingido; robô desligado')
+
+        status=client.get('/api/status?panel_mode=strategies&fresh=true')
+        assert status.status_code==200 and status.json()['running'] is False
+        assert status.json()['active_panel_mode'] is None
+        saved=client.post('/api/automation/profile',json={
+            'panel_mode':'strategies','operation_mode':'strategies',
+            'account_mode':'demo','market':'volatility','symbols':[],
+            'strategy':'pulso_v2','expiry_minutes':5,'stake':'1.00',
+            'stop_win':'8.00','stop_loss':'4.00','martingale':False,
+            'gale_count':0,'cycles':0,'multiplier':'2.00',
+            'cycle_multiplier':'2.00',
+        })
+        assert saved.status_code==200,saved.text
+        with factory() as s:
+            assert s.get(db.AutomationExecutionState,uid).active_panel_mode is None
     finally:
         cleanup(engine)

@@ -353,7 +353,11 @@ def disarm_autopilot(uid:int, reason:str):
         consent=sess.get(db.AutoPilotResumeConsent,uid)
         if consent:
             sess.delete(consent)
-            sess.commit()
+        lease=sess.get(db.AutomationExecutionState,uid)
+        if (lease and lease.active_panel_mode=='strategies'
+                and lease.account_mode=='demo'):
+            _release_panel(sess,uid,'strategies',force=True)
+        sess.commit()
     autopilot_reasons[uid]=reason
 
 
@@ -2551,6 +2555,9 @@ async def reset_risk_session(request:Request,payload:RiskResetRequest,
                 consent=sess.get(db.AutoPilotResumeConsent,user.id)
                 if run:sess.delete(run)
                 if consent:sess.delete(consent)
+                if (lease and lease.active_panel_mode=='strategies'
+                        and lease.account_mode=='demo'):
+                    _release_panel(sess,user.id,'strategies',force=True)
             sess.commit()
             session_id=session.id
         autopilot_last_attempt.pop(user.id,None)
