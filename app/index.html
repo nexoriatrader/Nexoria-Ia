@@ -1841,25 +1841,36 @@ body.marketing-mode .primary-nav{display:none!important}
 .auth-guide-back{display:inline-block;margin-top:20px;color:#a9dce5;font-size:12px;text-decoration:none}
 .auth-guide-back:hover{text-decoration:underline}
 #app-home:not(.hidden){display:block}
-.app-home-page{max-width:1000px;margin:0 auto;padding:28px 12px 38px;color:#eef6fc}
-.app-home-header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:17px}
-.app-home-header h1{margin-top:8px;color:#f2f8ff;font-size:clamp(28px,4vw,36px);font-weight:850;letter-spacing:-.05em;line-height:1.12}
-.app-home-header p{max-width:650px;margin-top:8px;color:#9fb4c2;font-size:12px;line-height:1.6}
-.app-home-connected{display:inline-flex;align-items:center;gap:8px;flex:none;padding:8px 11px;border:1px solid rgba(109,218,189,.2);border-radius:999px;background:rgba(34,111,92,.12);color:#a7ead4;font-size:10px;font-weight:800;letter-spacing:.04em}
-.app-home-connected i{width:7px;height:7px;border-radius:50%;background:#6fe2c0;box-shadow:0 0 10px rgba(111,226,192,.56)}
-.app-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:920px}
-.app-home-card{display:flex;min-height:174px;flex-direction:column;align-items:stretch;padding:17px;border:1px solid rgba(159,199,222,.16);border-radius:19px;background:linear-gradient(145deg,rgba(23,45,65,.76),rgba(11,24,39,.84));box-shadow:0 12px 30px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.06);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
-.app-home-card:hover{transform:translateY(-3px);border-color:rgba(117,210,232,.4);background:linear-gradient(145deg,rgba(28,58,80,.9),rgba(11,24,39,.9))}
-.app-home-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.app-home-card-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(135,205,225,.22);border-radius:13px;background:rgba(63,142,166,.13);color:#a7e5f0}
-.app-home-card-icon svg{width:23px;height:23px}
-.app-home-card-index{color:#829aab;font-size:8px;font-weight:900;letter-spacing:.1em}
-.app-home-card>strong{color:#eef6fc;font-size:16px;font-weight:830;letter-spacing:-.025em}
-.app-home-card>p{margin-top:6px;color:#9db1c0;font-size:10px;line-height:1.5}
-.app-home-card-link{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:auto;padding-top:12px;color:#91dce8;font-size:10px;font-weight:800}
-.app-home-card-link b{font-size:16px;font-weight:500}
-.app-home-safety{max-width:920px;margin-top:13px;padding:11px 14px;border:1px solid rgba(159,199,222,.12);border-radius:14px;background:rgba(255,255,255,.025);color:#91a8b8;font-size:9px;line-height:1.55}
-.app-home-safety span{margin-right:6px;color:#f1ce81}
+#app-home.app-home-page{max-width:1120px;margin:0 auto;padding:17px 0 36px;color:#eff8ff}
+#app-home .app-home-wrap{display:grid;gap:13px}
+#app-home .app-home-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 23px;margin:0;border:1px solid #377b83;border-radius:23px;background:radial-gradient(ellipse at 100% 0%,#2da9ae31,transparent 60%),linear-gradient(120deg,#163e4e,#10283c 53%,#0c2034);box-shadow:inset 0 1px #d0fff31e,0 18px 40px #02091235}
+#app-home .app-home-header-main{display:flex;align-items:center;gap:14px;min-width:0}
+#app-home .app-home-mark{display:grid;place-items:center;width:56px;height:56px;flex:0 0 56px;border-radius:17px;background:linear-gradient(140deg,#348c9d,#1a5c73);border:1px solid #71c8cb7d;color:#c7fff3;font-size:28px;box-shadow:0 7px 23px #27b3b13d}
+#app-home .app-home-kicker{display:block;color:#8dc0d3;letter-spacing:.14em;font-size:10px;font-weight:900}
+#app-home .app-home-header h1{margin:6px 0 3px;color:#f2f8ff;font-size:clamp(24px,3vw,31px);font-weight:850;letter-spacing:-.045em;line-height:1.12}
+#app-home .app-home-header p{max-width:600px;margin:0;color:#a8ccdc;font-size:12px;line-height:1.5}
+#app-home .app-home-connected{display:inline-flex;align-items:center;gap:8px;flex:none;padding:9px 12px;border:1px solid #398a73;border-radius:999px;background:#123c36;color:#a5f0cb;font-size:10px;font-weight:850;letter-spacing:.04em}
+#app-home .app-home-connected i{width:7px;height:7px;border-radius:50%;background:#6fe2c0;box-shadow:0 0 0 3px #ffffff14,0 0 10px #6fe2c08f}
+#app-home .app-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#app-home .app-home-card{position:relative;display:flex;min-width:0;min-height:184px;flex-direction:column;align-items:stretch;padding:19px;border:1px solid #315974;border-radius:21px;background:radial-gradient(ellipse at 100% 0%,#2da9ae16,transparent 52%),linear-gradient(146deg,#102b43,#091827 84%);box-shadow:0 18px 42px #02091238,inset 0 1px #abdfff10;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+#app-home .app-home-card:nth-child(2){background:radial-gradient(ellipse at 100% 0%,#53d8b61a,transparent 52%),linear-gradient(146deg,#102b43,#091827 84%)}
+#app-home .app-home-card:nth-child(3){background:radial-gradient(ellipse at 100% 0%,#53b8e31a,transparent 52%),linear-gradient(146deg,#102b43,#091827 84%)}
+#app-home .app-home-card:nth-child(4){background:radial-gradient(ellipse at 100% 0%,#d9ad591a,transparent 52%),linear-gradient(146deg,#102b43,#091827 84%)}
+#app-home .app-home-card:hover{transform:translateY(-3px);border-color:#5b9aad;box-shadow:0 22px 46px #02091250,inset 0 1px #d4f4ff1d}
+#app-home .app-home-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+#app-home .app-home-card-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid #347280;border-radius:14px;background:#16404a;color:#a8f1df}
+#app-home .app-home-card:nth-child(2) .app-home-card-icon{border-color:#398a73;background:#123c36;color:#a5f0cb}
+#app-home .app-home-card:nth-child(3) .app-home-card-icon{border-color:#387692;background:#123448;color:#a9e5fa}
+#app-home .app-home-card:nth-child(4) .app-home-card-icon{border-color:#8b7545;background:#392f22;color:#f4d48f}
+#app-home .app-home-card-icon svg{width:23px;height:23px}
+#app-home .app-home-card-index{padding:6px 9px;border:1px solid #33556b;border-radius:999px;background:#0b2031;color:#a9c7d7;font-size:8px;font-weight:900;letter-spacing:.1em}
+#app-home .app-home-card>strong{color:#f0faff;font-size:17px;font-weight:850;letter-spacing:-.03em;line-height:1.3}
+#app-home .app-home-card>p{margin:6px 0 0;color:#a9c1d0;font-size:11px;line-height:1.55}
+#app-home .app-home-card-link{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:auto;padding-top:13px;color:#9be4dc;font-size:10px;font-weight:850}
+#app-home .app-home-card-link b{display:grid;place-items:center;width:26px;height:26px;border:1px solid #347280;border-radius:9px;background:#16404a;color:#baf5eb;font-size:15px;font-weight:500;transition:transform .2s ease}
+#app-home .app-home-card:hover .app-home-card-link b{transform:translate(2px,-2px)}
+#app-home .app-home-safety{margin:0;padding:11px 14px;border:1px solid #31516a;border-radius:14px;background:#0b1d2c;color:#a8bdca;font-size:10px;line-height:1.55}
+#app-home .app-home-safety span{margin-right:6px;color:#f1ce81}
 body:has(#app-home:not(.hidden)) .nexora-logo-only{align-items:center;justify-content:space-between;gap:12px;padding:8px 0 13px}
 body:has(#app-home:not(.hidden)) .nexora-logo-only .brand{justify-content:flex-start}
 body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,20vw,220px)}
@@ -1871,8 +1882,8 @@ body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,
 .top-account-button:hover{border-color:rgba(117,210,232,.46);background:rgba(45,100,123,.55)}
 .top-account-button svg{width:15px;height:15px;flex:none}
 .top-account-button:focus-visible{outline:3px solid #8edce8;outline-offset:3px}
-@media(max-width:600px){.auth-guide-page{padding:18px 2px 32px}.auth-guide-brand{margin-bottom:14px}.auth-guide-brand img{width:130px}.auth-guide-card{padding:22px 17px;border-radius:21px}.auth-guide-intro{font-size:13px}.auth-guide-step{gap:11px;padding:12px}.auth-guide-actions{grid-template-columns:1fr}.auth-guide-primary,.auth-guide-secondary{min-height:50px}.app-home-page{padding:22px 2px 30px}.app-home-header{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}.app-home-header h1{font-size:clamp(27px,7vw,32px)}.app-home-header p{font-size:11px}.app-home-grid{gap:9px}.app-home-card{min-height:157px;padding:13px;border-radius:16px}.app-home-card-top{margin-bottom:9px}.app-home-card-icon{width:36px;height:36px;border-radius:11px}.app-home-card-icon svg{width:20px;height:20px}.app-home-card>strong{font-size:14px}.app-home-card>p{font-size:9px;line-height:1.45}.app-home-card-link{padding-top:9px;font-size:9px}.app-home-safety{margin-top:11px;padding:10px 12px;font-size:8px}body:has(#app-home:not(.hidden)) .nexora-logo-only{padding:7px 0 10px}body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(126px,38vw,158px)}.top-access-summary{gap:6px}.top-access-time{min-width:72px;padding:5px 7px}.top-access-time-label{font-size:6px}#topAccessCountdown{font-size:9px}.top-account-button{min-height:34px;gap:5px;padding:7px 8px;font-size:9px}.top-account-button svg{width:13px;height:13px}}
-@media(max-width:350px){.app-home-grid{grid-template-columns:1fr}.app-home-card{min-height:135px}}
+@media(max-width:600px){.auth-guide-page{padding:18px 2px 32px}.auth-guide-brand{margin-bottom:14px}.auth-guide-brand img{width:130px}.auth-guide-card{padding:22px 17px;border-radius:21px}.auth-guide-intro{font-size:13px}.auth-guide-step{gap:11px;padding:12px}.auth-guide-actions{grid-template-columns:1fr}.auth-guide-primary,.auth-guide-secondary{min-height:50px}#app-home.app-home-page{padding:13px 0 28px}#app-home .app-home-header{align-items:flex-start;flex-direction:column;gap:13px;padding:17px 16px;border-radius:19px}#app-home .app-home-header-main{gap:11px}#app-home .app-home-mark{width:45px;height:45px;flex-basis:45px;border-radius:13px;font-size:23px}#app-home .app-home-header h1{font-size:clamp(22px,6vw,28px)}#app-home .app-home-header p{font-size:11px}#app-home .app-home-connected{padding:8px 10px}#app-home .app-home-grid{gap:9px}#app-home .app-home-card{min-height:169px;padding:14px;border-radius:17px}#app-home .app-home-card-top{margin-bottom:10px}#app-home .app-home-card-icon{width:37px;height:37px;border-radius:11px}#app-home .app-home-card-icon svg{width:20px;height:20px}#app-home .app-home-card-index{padding:5px 7px;font-size:7px;letter-spacing:.06em}#app-home .app-home-card>strong{font-size:14px}#app-home .app-home-card>p{font-size:9px;line-height:1.45}#app-home .app-home-card-link{padding-top:9px;font-size:9px}#app-home .app-home-card-link b{width:23px;height:23px;font-size:13px}#app-home .app-home-safety{padding:10px 12px;font-size:9px}body:has(#app-home:not(.hidden)) .nexora-logo-only{padding:7px 0 10px}body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(126px,38vw,158px)}.top-access-summary{gap:6px}.top-access-time{min-width:72px;padding:5px 7px}.top-access-time-label{font-size:6px}#topAccessCountdown{font-size:9px}.top-account-button{min-height:34px;gap:5px;padding:7px 8px;font-size:9px}.top-account-button svg{width:13px;height:13px}}
+@media(max-width:350px){#app-home .app-home-grid{grid-template-columns:1fr}#app-home .app-home-card{min-height:146px}}
 @media(prefers-reduced-motion:reduce){.auth-guide-primary,.auth-guide-secondary,.app-home-card{transition:none}.auth-guide-primary:hover,.auth-guide-secondary:hover,.app-home-card:hover{transform:none}}
 </style>
 </head>
@@ -2012,7 +2023,7 @@ body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,
 <section id="app-home" class="hidden app-home-page" aria-labelledby="appHomeTitle">
   <div class="app-home-wrap">
     <header class="app-home-header">
-      <div><span class="app-home-kicker">ÁREA DO USUÁRIO</span><h1 id="appHomeTitle">Por onde você quer começar?</h1><p>Quatro caminhos para continuar. Seu login não inicia nenhum robô automaticamente.</p></div>
+      <div class="app-home-header-main"><span class="app-home-mark" aria-hidden="true">⌂</span><div><span class="app-home-kicker">NEXORA · ÁREA DO USUÁRIO</span><h1 id="appHomeTitle">Por onde você quer começar?</h1><p>Escolha uma ferramenta. Nenhum robô inicia automaticamente.</p></div></div>
       <span class="app-home-connected"><i aria-hidden="true"></i> Deriv conectada</span>
     </header>
     <div class="app-home-grid" aria-label="Quatro opções do Nexora">

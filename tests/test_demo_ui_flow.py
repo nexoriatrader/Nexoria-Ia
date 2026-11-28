@@ -139,6 +139,10 @@ def test_authenticated_home_shows_four_requested_cards_and_account_shortcut():
     html=load_ui()
     home=html.split('<section id="app-home"',1)[1].split('</section>',1)[0]
     assert home.count('class="app-home-card"')==4
+    assert 'class="app-home-header-main"' in home
+    assert 'class="app-home-mark"' in home
+    assert 'class="app-home-grid"' in home
+    assert 'Deriv conectada' in home
     order=('Nexora Estratégias','Nexora Manual · Sinais','Catalogador','Resultados')
     assert [home.index(label) for label in order]==sorted(home.index(label) for label in order)
     for label in order:
@@ -149,6 +153,9 @@ def test_authenticated_home_shows_four_requested_cards_and_account_shortcut():
     assert 'id="topAccessSummary"' in html and 'id="topAccessCountdown"' in html
     assert "go('account')" in html
     assert "if(v==='app-home')loadRobotAccess();" in html
+    assert '#app-home .app-home-card{position:relative;display:flex' in html
+    assert '#app-home .app-home-card:nth-child(4)' in html
+    assert '#app-home .app-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))' in html
 
 
 def test_real_account_selection_is_separate_from_order_authorization():
