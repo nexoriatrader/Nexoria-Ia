@@ -1571,29 +1571,77 @@ body:has(#dashboard:not(.hidden)) .nexora-logo-only .brand img{
 #robot-config.manual-mode .auto-wizard-step[data-wizard-step="3"],#robot-config.manual-mode .auto-wizard-step[data-wizard-step="4"],#robot-config.manual-mode .auto-wizard-step[data-wizard-step="5"]{display:none!important}
 #robot-config.manual-mode .nx-guide-path li:nth-child(2),#robot-config.manual-mode .nx-guide-path li:nth-child(3),#robot-config.manual-mode .nx-guide-path li:nth-child(4){display:none}
 #robot-config.manual-mode .auto-preset-layout,#robot-config.manual-mode .auto-step:first-of-type{display:none!important}
-.manual-signals-card{border-color:#4b6e80;scroll-margin-top:16px}
-.manual-signals-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
-.manual-signals-head h2{font-size:21px;margin:4px 0}.manual-signals-head p{font-size:12px;color:#a8c0d0}
-.manual-run-badge{flex:none;border:1px solid #536575;border-radius:999px;background:#1c2b39;padding:7px 10px;font-size:10px;font-weight:900;color:#c5d4dd}
-.manual-run-badge[data-state="active"]{border-color:#3e9475;background:#123c36;color:#a5f0cb}.manual-run-badge[data-state="interrupted"]{border-color:#aa8b51;background:#3b2e1c;color:#ffe3a3}
-.manual-signals-callout{border:1px solid #a17c3e;background:#392e1d;border-radius:12px;padding:12px 14px;margin:13px 0;color:#ffedc5;font-size:12px;line-height:1.55}
-.manual-signals-callout strong{display:block;color:#ffe09a;margin-bottom:4px}.manual-signals-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:13px 0}
-.manual-signals-fields select,.manual-list-field textarea{width:100%;border:1px solid #3b5b72;border-radius:11px;background:#091b2b;color:#f3f8ff;padding:11px 12px}
-.manual-signals-fields select{height:46px}.manual-list-field textarea{display:block;resize:vertical;min-height:145px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
-.manual-list-field textarea:focus,.manual-signals-fields select:focus{outline:2px solid #65c7e4;outline-offset:1px}
-.manual-capacity{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;padding:11px 13px;border:1px solid #34546a;border-radius:11px;background:#0a2031;font-size:11px;color:#a9c1d1}
-.manual-capacity strong{color:#f6d48e;font-size:13px}.manual-capacity span:last-child{margin-left:auto}
-.manual-preview-actions{margin:11px 0}.manual-preview-actions button{width:100%;min-height:45px}
-.manual-preview-result{border:1px solid #345368;background:#0b2030;border-radius:12px;padding:13px;margin:11px 0;font-size:12px;line-height:1.55;color:#c7d9e5;overflow-wrap:anywhere}
-.manual-preview-summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px}.manual-preview-summary span{border:1px solid #3b5e73;border-radius:999px;padding:4px 8px;color:#e4f4fb;background:#173347}
-.manual-line-list,.manual-queue-list{display:grid;gap:7px}.manual-line-row,.manual-queue-row{border:1px solid #35556b;border-radius:10px;padding:9px 11px;background:#10283a;overflow-wrap:anywhere}
-.manual-line-row strong,.manual-line-row small,.manual-queue-row strong,.manual-queue-row small{display:block}.manual-line-row small,.manual-queue-row small{margin-top:3px;color:#abc2d1;font-size:11px}.manual-line-row.is-issue{border-color:#805750;background:#301f23}.manual-line-row.is-valid{border-color:#3d7969}
-.manual-confirm-line{display:flex;align-items:flex-start;gap:10px;color:#e6d7b3;font-size:12px;line-height:1.5;padding:10px 0}.manual-confirm-line input{accent-color:#f3c15b;width:18px;height:18px;flex:none}
-.manual-signal-actions{display:flex;flex-wrap:wrap;gap:10px}.manual-signal-actions button{flex:1 1 185px;min-height:46px}.manual-signal-actions button[hidden]{display:none}
-.manual-queue-title{font-size:14px;margin:20px 0 8px;color:#d9eaf4}.manual-queue-list{max-height:340px;overflow:auto}.manual-queue-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center}.manual-queue-row em{font-style:normal;font-size:10px;font-weight:900;color:#f0cf85}.manual-signals-feedback-error{color:#ffb3b3}
-#dashboard.manual-dashboard .nx-panel-history{margin-top:12px}
-#dashboard.manual-dashboard #robotButton,#dashboard.manual-dashboard #nxNeoQuickStop{display:none!important}
-@media(max-width:650px){.operation-mode-options{grid-template-columns:1fr}.manual-signals-fields{grid-template-columns:1fr}.manual-capacity span:last-child{margin-left:0;width:100%}.manual-signals-head{align-items:flex-start}.manual-signals-card{padding:17px}}
+#manual-dashboard.nx-manual-dashboard{--manual-tint:#90d6f4;--manual-teal:#83e8cf;max-width:1120px;margin:0 auto;padding:16px 0 34px;color:#eff8ff}
+#manual-dashboard .manual-command{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:21px 23px;margin:0 0 14px;border:1px solid #377b83;border-radius:23px;background:radial-gradient(ellipse at 100% 0%,#2da9ae31,transparent 60%),linear-gradient(120deg,#163e4e,#10283c 53%,#0c2034);box-shadow:inset 0 1px #d0fff31e,0 18px 40px #02091235}
+#manual-dashboard .manual-command-brand{display:flex;align-items:center;gap:14px;min-width:0}
+#manual-dashboard .manual-command-mark{display:grid;place-items:center;width:56px;height:56px;flex:0 0 56px;border-radius:17px;background:linear-gradient(140deg,#348c9d,#1a5c73);border:1px solid #71c8cb7d;font-size:28px;color:#c7fff3;box-shadow:0 7px 23px #27b3b13d}
+#manual-dashboard .manual-command-title{margin:6px 0 3px;font-size:clamp(23px,3vw,31px);line-height:1.1;letter-spacing:-.04em}
+#manual-dashboard .manual-command-kicker,#manual-dashboard .manual-card-kicker{display:block;color:#7baac7;letter-spacing:.14em;font-size:10px;font-weight:900}
+#manual-dashboard .manual-panel-status{margin:5px 0 0;color:#a8ccdc;font-size:12px;line-height:1.45}
+#manual-dashboard .manual-command-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#manual-dashboard .manual-config-button{min-height:43px;padding:9px 14px;border:1px solid #568daa;border-radius:12px;background:#1b4863;color:#e8f7ff;font-size:12px;font-weight:850}
+#manual-dashboard .manual-config-button:hover{background:#235b77}
+#manual-dashboard .manual-run-badge{display:inline-flex;align-items:center;gap:8px;flex:none;border:1px solid #536575;border-radius:999px;background:#1c2b39;padding:9px 12px;font-size:10px;font-weight:900;color:#c5d4dd;letter-spacing:.04em}
+#manual-dashboard .manual-run-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px #ffffff14}
+#manual-dashboard .manual-run-badge[data-state="active"]{border-color:#3e9475;background:#123c36;color:#a5f0cb}
+#manual-dashboard .manual-run-badge[data-state="interrupted"]{border-color:#aa8b51;background:#3b2e1c;color:#ffe3a3}
+#manual-dashboard .manual-panel-conflict{margin:0 0 13px}
+#manual-dashboard .manual-workbench{display:grid;gap:13px}
+#manual-dashboard .manual-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#manual-dashboard .manual-overview-item{min-width:0;min-height:100px;padding:15px 17px;border:1px solid #33536a;border-radius:18px;background:linear-gradient(155deg,#162e43,#102135);box-shadow:inset 0 1px #ffffff08}
+#manual-dashboard .manual-overview-item:first-child{border-color:#398a96;background:linear-gradient(135deg,#144451,#122b40 85%)}
+#manual-dashboard .manual-overview-label{display:flex;align-items:center;gap:8px;color:#97b5c9;font-size:11px;font-weight:750}
+#manual-dashboard .manual-overview-label span{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#264f66;color:#a3e4f0;font-size:14px}
+#manual-dashboard .manual-overview-item strong{display:block;margin-top:9px;color:#f3faff;font-size:clamp(14px,1.5vw,18px);line-height:1.3;overflow-wrap:anywhere}
+#manual-dashboard .manual-overview-item small{display:block;margin-top:3px;color:#91adbf;font-size:10px;line-height:1.4}
+#manual-dashboard .manual-workspace-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(290px,.8fr);gap:13px;align-items:start}
+#manual-dashboard .manual-panel-card{min-width:0;padding:20px;border:1px solid #315974;border-radius:21px;background:linear-gradient(146deg,#102b43,#091827 84%);box-shadow:0 18px 42px #02091238,inset 0 1px #abdfff10}
+#manual-dashboard .manual-card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+#manual-dashboard .manual-card-heading h2{margin:5px 0 0;font-size:19px;letter-spacing:-.03em;color:#f0faff}
+#manual-dashboard .manual-card-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid #347280;border-radius:12px;background:#16404a;color:#a8f1df;font-size:18px}
+#manual-dashboard .manual-signals-callout{display:flex;align-items:flex-start;gap:9px;margin:0 0 14px;padding:10px 12px;border:1px solid #365f73;border-radius:12px;background:linear-gradient(120deg,#143746,#112a3b);color:#bed7e3;font-size:11px;line-height:1.5}
+#manual-dashboard .manual-signals-callout:before{content:"◷";color:#91dfd2;font-size:16px;line-height:1}
+#manual-dashboard .manual-signals-callout strong{color:#daf7f3}
+#manual-dashboard .manual-signals-callout p{margin:0}
+#manual-dashboard .manual-signals-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+#manual-dashboard .manual-signals-fields select,#manual-dashboard .manual-list-field textarea{width:100%;border:1px solid #3b5b72;border-radius:11px;background:#091b2b;color:#f3f8ff;padding:10px 11px}
+#manual-dashboard .manual-signals-fields select{height:44px}
+#manual-dashboard .manual-list-field textarea{display:block;resize:vertical;min-height:118px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+#manual-dashboard .manual-list-field textarea:focus,#manual-dashboard .manual-signals-fields select:focus{outline:2px solid #65c7e4;outline-offset:1px}
+#manual-dashboard .manual-list-field label{display:block;margin-bottom:7px;color:#d6e8f3;font-size:12px;font-weight:800}
+#manual-dashboard .manual-list-field .helper{margin:6px 0 0;font-size:10px;color:#8faec1}
+#manual-dashboard .manual-preview-actions{margin:10px 0}
+#manual-dashboard .manual-validate-button{width:100%;min-height:45px;border:1px solid #5b9ab2;border-radius:12px;background:linear-gradient(115deg,#28647a,#1b4b65);color:#ecfaff;font-size:12px;font-weight:900;letter-spacing:.04em}
+#manual-dashboard .manual-validate-button:hover{background:linear-gradient(115deg,#327b91,#225c76)}
+#manual-dashboard .manual-preview-result{min-height:49px;margin:0;border:1px solid #345368;background:#0b2030;border-radius:12px;padding:12px;font-size:11px;line-height:1.5;color:#c7d9e5;overflow-wrap:anywhere}
+#manual-dashboard .manual-preview-summary{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+#manual-dashboard .manual-preview-summary span{border:1px solid #3b5e73;border-radius:999px;padding:4px 8px;color:#e4f4fb;background:#173347;font-size:10px}
+#manual-dashboard .manual-line-list,#manual-dashboard .manual-queue-list{display:grid;gap:7px}
+#manual-dashboard .manual-line-row,#manual-dashboard .manual-queue-row{border:1px solid #35556b;border-radius:11px;padding:10px 11px;background:linear-gradient(140deg,#10283a,#0d2030);overflow-wrap:anywhere}
+#manual-dashboard .manual-line-row strong,#manual-dashboard .manual-line-row small,#manual-dashboard .manual-queue-row strong,#manual-dashboard .manual-queue-row small{display:block}
+#manual-dashboard .manual-line-row small,#manual-dashboard .manual-queue-row small{margin-top:3px;color:#abc2d1;font-size:10px;line-height:1.45}
+#manual-dashboard .manual-line-row.is-issue{border-color:#805750;background:#301f23}
+#manual-dashboard .manual-line-row.is-valid{border-color:#3d7969}
+#manual-dashboard .manual-confirm-line{display:flex;align-items:flex-start;gap:9px;color:#c8dce6;font-size:11px;line-height:1.5;padding:13px 0}
+#manual-dashboard .manual-confirm-line input{accent-color:#8ddbd0;width:18px;height:18px;flex:none;margin:1px 0 0}
+#manual-dashboard .manual-signal-actions{display:grid;gap:8px}
+#manual-dashboard .manual-signal-actions button{width:100%;min-height:44px;border-radius:12px;font-size:11px;font-weight:900}
+#manual-dashboard #manualScheduleButton{border:0;background:linear-gradient(120deg,#a9efdc,#71cbbf);color:#102d31;box-shadow:0 8px 20px #59ceb226}
+#manual-dashboard #manualScheduleButton:disabled{opacity:.48;box-shadow:none;cursor:not-allowed}
+#manual-dashboard #manualPauseButton{border:1px solid #ffb2a9;background:linear-gradient(120deg,#f07a74,#c95561);color:#211013}
+#manual-dashboard #manualCancelButton{border:1px solid #6b8595;background:#182f41;color:#dcebf4}
+#manual-dashboard .manual-signal-actions button[hidden]{display:none}
+#manual-dashboard .manual-signals-feedback{margin:12px 0 0;padding:9px 10px;border-radius:10px;background:#0c2030;color:#a9c3d1;font-size:10px;line-height:1.5}
+#manual-dashboard .manual-queue-card{margin-top:0}
+#manual-dashboard .manual-queue-heading-note{color:#88a8bb;font-size:10px}
+#manual-dashboard .manual-queue-title{font-size:18px;margin:5px 0 0;color:#eff8ff}
+#manual-dashboard .manual-queue-list{max-height:360px;overflow:auto}
+#manual-dashboard .manual-queue-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}
+#manual-dashboard .manual-queue-row em{font-style:normal;font-size:10px;font-weight:900;color:#b7e6d8;text-align:right}
+#manual-dashboard .manual-signals-feedback-error{color:#ffb3b3}
+#manual-dashboard button:focus-visible,#manual-dashboard input:focus-visible{outline:3px solid #a8eaff;outline-offset:2px}
+@media(max-width:760px){#manual-dashboard .manual-workspace-grid{grid-template-columns:1fr}#manual-dashboard .manual-command{padding:17px;border-radius:19px}#manual-dashboard .manual-command-actions{width:100%;justify-content:space-between}#manual-dashboard .manual-panel-card{padding:17px}}
+@media(max-width:650px){.operation-mode-options{grid-template-columns:1fr}#manual-dashboard.nx-manual-dashboard{padding-top:12px}#manual-dashboard .manual-overview-grid{grid-template-columns:1fr 1fr;gap:8px}#manual-dashboard .manual-overview-item{min-height:90px;padding:12px}#manual-dashboard .manual-overview-item:first-child{grid-column:1/-1}#manual-dashboard .manual-signals-fields{grid-template-columns:1fr}#manual-dashboard .manual-command{gap:13px;padding:15px}#manual-dashboard .manual-command-mark{width:45px;height:45px;flex-basis:45px;border-radius:13px;font-size:23px}#manual-dashboard .manual-command-title{font-size:25px}#manual-dashboard .manual-run-badge{padding:8px 10px}#manual-dashboard .manual-config-button{flex:1}#manual-dashboard .manual-panel-card{padding:15px;border-radius:18px}#manual-dashboard .manual-queue-row{grid-template-columns:1fr}#manual-dashboard .manual-queue-row em{text-align:left}}
 .cataloger-card{max-width:960px;margin-inline:auto}.cataloger-intro{max-width:660px;color:#a9bfd0;font-size:13px;line-height:1.65;margin:8px 0 20px}
 .cataloger-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cataloger-fields .field select{min-height:48px}
 .cataloger-progress{margin-top:14px;border:1px solid #31546b;border-radius:12px;padding:12px;background:#0b1b2a}.cataloger-progress[hidden]{display:none}.cataloger-progress progress{width:100%;height:12px;accent-color:#d8ad59}.cataloger-asset-group{margin-top:14px;border:1px solid #29455a;border-radius:13px;padding:12px;background:#0c1c2c}.cataloger-asset-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.cataloger-asset-heading strong{color:#f0cf85}.cataloger-asset-empty{color:#a9bfd0;font-size:12px;margin:8px 0}.cataloger-scan-actions{display:flex;gap:10px}.cataloger-scan-actions button{flex:1}
@@ -2362,25 +2410,43 @@ body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,
     </div>
   </div>
 </section>
-<section id="manual-dashboard" class="hidden" aria-label="Painel Nexora Manual">
-  <div class="section-heading"><div><div class="eyebrow">PAINEL · NEXORA MANUAL</div><h1>Nexora Manual</h1><p>Configure conta e proteções deste painel; prepare e agende listas manualmente. Estratégias e Manual não operam simultaneamente.</p><p id="manualPanelStatus" class="helper" role="status" aria-live="polite">Consultando o estado dos painéis…</p></div><button class="outline" type="button" onclick="go('robot-config','manual')">⚙ CONFIGURAR MANUAL</button></div>
-  <p id="manualPanelConflict" class="robot-notice" role="alert" aria-live="polite" hidden></p>
-  <section id="manualSignalsCard" class="card manual-signals-card" aria-labelledby="manualSignalsTitle">
-    <div class="manual-signals-head"><div><span class="nx-neo-section-caption">NEXORA MANUAL · LISTA DE SINAIS</span><h2 id="manualSignalsTitle">Agendar sinais</h2><p>Escolha o mercado, o dia e o fuso. Cada linha é validada separadamente.</p></div><span id="manualSignalsRunBadge" class="manual-run-badge" data-state="idle">PAUSADO</span></div>
-    <div class="manual-signals-callout"><strong>Atenção aos horários</strong><p>M15 é a duração do contrato a partir da aceitação da compra pela Deriv. Cada sinal só é tentado no minuto indicado; sinais vencidos nunca são recuperados.</p></div>
-    <div class="manual-signals-fields">
-      <div class="field"><label for="manualMarket">Mercado desta lista</label><select id="manualMarket"><option value="forex">Forex</option><option value="derived">Derivados</option><option value="stocks_indices">Ações e índices</option><option value="commodities">Matérias-primas</option></select></div>
-      <div class="field"><label for="manualDay">Dia dos horários</label><select id="manualDay"><option value="today">Hoje</option><option value="tomorrow">Amanhã</option></select></div>
-      <div class="field"><label for="manualTimezone">Fuso horário</label><select id="manualTimezone"><option value="America/Sao_Paulo" selected>Brasília (UTC−03:00) · padrão</option><option value="America/Noronha">Fernando de Noronha</option><option value="America/Manaus">Manaus</option><option value="America/Rio_Branco">Rio Branco</option><option value="UTC">UTC</option><option value="America/New_York">Nova York</option><option value="America/Chicago">Chicago</option><option value="America/Denver">Denver</option><option value="America/Los_Angeles">Los Angeles</option><option value="Europe/London">Londres</option><option value="Europe/Lisbon">Lisboa</option><option value="Europe/Madrid">Madri</option></select></div>
+<section id="manual-dashboard" class="hidden nx-manual-dashboard" aria-label="Painel Nexora Manual">
+  <header class="manual-command" aria-labelledby="manualCommandTitle">
+    <div class="manual-command-brand"><span class="manual-command-mark" aria-hidden="true">↗</span><div><span class="manual-command-kicker">PAINEL DE SINAIS</span><h1 id="manualCommandTitle" class="manual-command-title">Nexora Manual</h1><p id="manualPanelStatus" class="manual-panel-status" role="status" aria-live="polite">Consultando o estado dos painéis…</p></div></div>
+    <div class="manual-command-actions"><span id="manualSignalsRunBadge" class="manual-run-badge" data-state="idle">PAUSADO</span><button class="manual-config-button" type="button" onclick="go('robot-config','manual')">⚙ Configurar</button></div>
+  </header>
+  <p id="manualPanelConflict" class="robot-notice manual-panel-conflict" role="alert" aria-live="polite" hidden></p>
+  <section id="manualSignalsCard" class="manual-workbench" aria-labelledby="manualSignalsTitle">
+    <div class="manual-overview-grid" aria-label="Resumo da sessão">
+      <article class="manual-overview-item"><span class="manual-overview-label"><span aria-hidden="true">≋</span>Capacidade da fila</span><strong id="manualCapacityValue">Consultando…</strong><small>Sinais pendentes e vagas nesta sessão</small></article>
+      <article class="manual-overview-item"><span class="manual-overview-label"><span aria-hidden="true">◷</span>Fuso padrão</span><strong>Brasília · UTC−03</strong><small>Você pode alterar em cada lista</small></article>
+      <article class="manual-overview-item"><span class="manual-overview-label"><span aria-hidden="true">▦</span>Limite por sessão</span><strong>100 sinais</strong><small>Agende em partes ou de uma vez</small></article>
     </div>
-    <div class="field manual-list-field"><label for="manualSignalText">Lista textual · uma linha por sinal</label><textarea id="manualSignalText" maxlength="20000" rows="7" placeholder="M15 EURUSD 19:00 CALL&#10;M5 GBPUSD 19:10 PUT" aria-describedby="manualSignalFormat"></textarea><p id="manualSignalFormat" class="helper">Formato: M15 EURUSD 19:00 CALL · durações aceitas: M1, M3, M5 ou M15. Você pode agendar listas em slots menores ou enviar até a capacidade disponível de uma só vez.</p></div>
-    <div class="manual-capacity"><span>Fila pendente</span><strong id="manualCapacityValue">Consultando…</strong><span>Limite: 100 sinais pendentes nesta sessão</span></div>
-    <div class="manual-preview-actions"><button id="manualPreviewButton" class="outline" type="button" onclick="previewManualSignals()">VALIDAR E VER PRÉVIA</button></div>
-    <div id="manualPreviewResult" class="manual-preview-result" role="status" aria-live="polite">A prévia não envia nem executa ordens.</div>
-    <label class="manual-confirm-line"><input id="manualScheduleConfirm" type="checkbox" disabled> <span>Confirmo o agendamento explícito dos sinais válidos exibidos acima. Entendo que isso ligará a modalidade Manual e autorizará tentativas na conta e com as proteções salvas.</span></label>
-    <div class="manual-signal-actions"><button id="manualScheduleButton" class="gold" type="button" onclick="scheduleManualSignals()" disabled>CONFIRMAR E AGENDAR VÁLIDOS</button><button id="manualPauseButton" class="outline" type="button" onclick="pauseManualSignals()" hidden>DESLIGAR ROBÔ</button><button id="manualCancelButton" class="outline" type="button" onclick="cancelManualSignals()" hidden>DESAGENDAR LISTA</button></div>
-    <p id="manualSignalsFeedback" class="helper" role="status" aria-live="polite">Nenhuma compra é enviada pela prévia ou pelo agendamento.</p>
-    <h3 class="manual-queue-title">Fila e estado persistidos</h3><div id="manualQueueList" class="manual-queue-list"><p class="muted">Consultando fila Manual…</p></div>
+    <div class="manual-workspace-grid">
+      <section class="manual-panel-card manual-composer-card" aria-labelledby="manualSignalsTitle">
+        <div class="manual-card-heading"><div><span class="manual-card-kicker">01 · PREPARAR</span><h2 id="manualSignalsTitle">Nova lista de sinais</h2></div><span class="manual-card-icon" aria-hidden="true">＋</span></div>
+        <div class="manual-signals-callout" role="note"><div><strong>Horário é de tentativa.</strong><p>M15 é a duração do contrato a partir da aceitação da compra pela Deriv. Cada sinal só é tentado no minuto indicado; sinais vencidos nunca são recuperados.</p></div></div>
+        <div class="manual-signals-fields">
+          <div class="field"><label for="manualMarket">Mercado</label><select id="manualMarket"><option value="forex">Forex</option><option value="derived">Derivados</option><option value="stocks_indices">Ações e índices</option><option value="commodities">Matérias-primas</option></select></div>
+          <div class="field"><label for="manualDay">Dia</label><select id="manualDay"><option value="today">Hoje</option><option value="tomorrow">Amanhã</option></select></div>
+          <div class="field"><label for="manualTimezone">Fuso horário</label><select id="manualTimezone"><option value="America/Sao_Paulo" selected>Brasília (UTC−03:00) · padrão</option><option value="America/Noronha">Fernando de Noronha</option><option value="America/Manaus">Manaus</option><option value="America/Rio_Branco">Rio Branco</option><option value="UTC">UTC</option><option value="America/New_York">Nova York</option><option value="America/Chicago">Chicago</option><option value="America/Denver">Denver</option><option value="America/Los_Angeles">Los Angeles</option><option value="Europe/London">Londres</option><option value="Europe/Lisbon">Lisboa</option><option value="Europe/Madrid">Madri</option></select></div>
+        </div>
+        <div class="field manual-list-field"><label for="manualSignalText">Lista de sinais · um por linha</label><textarea id="manualSignalText" maxlength="20000" rows="5" placeholder="M15 EURUSD 19:00 CALL&#10;M5 GBPUSD 19:10 PUT" aria-describedby="manualSignalFormat"></textarea><p id="manualSignalFormat" class="helper">Ex.: M15 EURUSD 19:00 CALL · durações M1, M3, M5 ou M15.</p></div>
+        <div class="manual-preview-actions"><button id="manualPreviewButton" class="manual-validate-button" type="button" onclick="previewManualSignals()">VALIDAR LISTA</button></div>
+        <div id="manualPreviewResult" class="manual-preview-result" role="status" aria-live="polite">A prévia aparece aqui. Nenhuma operação é enviada nesta etapa.</div>
+      </section>
+      <section class="manual-panel-card manual-schedule-card" aria-labelledby="manualScheduleHeading">
+        <div class="manual-card-heading"><div><span class="manual-card-kicker">02 · CONFIRMAR</span><h2 id="manualScheduleHeading">Agendamento</h2></div><span class="manual-card-icon" aria-hidden="true">✓</span></div>
+        <p class="manual-queue-heading-note">Confira a prévia e confirme para enviar à fila.</p>
+        <label class="manual-confirm-line"><input id="manualScheduleConfirm" type="checkbox" disabled> <span>Confirmo o agendamento dos sinais válidos da prévia. Isso ligará o Nexora Manual e autorizará tentativas com a conta e proteções salvas.</span></label>
+        <div class="manual-signal-actions"><button id="manualScheduleButton" type="button" onclick="scheduleManualSignals()" disabled>AGENDAR SINAIS VÁLIDOS</button><button id="manualPauseButton" type="button" onclick="pauseManualSignals()" hidden>DESLIGAR ROBÔ</button><button id="manualCancelButton" type="button" onclick="cancelManualSignals()" hidden>DESAGENDAR LISTA</button></div>
+        <p id="manualSignalsFeedback" class="manual-signals-feedback" role="status" aria-live="polite">A prévia só valida; não envia ordens.</p>
+      </section>
+    </div>
+    <section class="manual-panel-card manual-queue-card" aria-labelledby="manualQueueHeading">
+      <div class="manual-card-heading"><div><span class="manual-card-kicker">03 · ACOMPANHAR</span><h2 id="manualQueueHeading" class="manual-queue-title">Fila atual</h2></div><span class="manual-queue-heading-note">Estado salvo no servidor</span></div>
+      <div id="manualQueueList" class="manual-queue-list"><p class="muted">Consultando fila Manual…</p></div>
+    </section>
   </section>
 </section>
 <section id="results" class="hidden">

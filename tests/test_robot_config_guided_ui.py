@@ -452,6 +452,34 @@ def test_manual_signal_card_uses_readonly_preview_and_explicit_queue_transitions
     assert 'Desligar o robô Nexora Manual?' in SOURCE
 
 
+def test_manual_dashboard_uses_compact_nexora_cards_without_losing_controls():
+    manual = SOURCE.split('<section id="manual-dashboard"', 1)[1].split(
+        '<section id="results"', 1
+    )[0]
+    for structure in (
+        'class="manual-command"',
+        'class="manual-overview-grid"',
+        'class="manual-workspace-grid"',
+        'class="manual-panel-card manual-composer-card"',
+        'class="manual-panel-card manual-schedule-card"',
+        'class="manual-panel-card manual-queue-card"',
+        'role="status" aria-live="polite"',
+    ):
+        assert structure in manual
+    for control in (
+        'manualPanelStatus', 'manualSignalsRunBadge', 'manualCapacityValue',
+        'manualMarket', 'manualDay', 'manualTimezone', 'manualSignalText',
+        'manualPreviewButton', 'manualPreviewResult', 'manualScheduleConfirm',
+        'manualScheduleButton', 'manualPauseButton', 'manualCancelButton',
+        'manualSignalsFeedback', 'manualQueueList',
+    ):
+        assert f'id="{control}"' in manual
+    assert '#manual-dashboard .manual-workspace-grid{' in SOURCE
+    assert '@media(max-width:760px)' in SOURCE
+    assert 'Configure conta e proteções deste painel; prepare e agende listas manualmente.' not in manual
+    assert 'Escolha o mercado, o dia e o fuso. Cada linha é validada separadamente.' not in manual
+
+
 def test_menu_and_panels_are_explicit_and_do_not_offer_general_settings():
     nav = SOURCE.split('<nav id="primaryNavigation"', 1)[1].split("</nav>", 1)[0]
     assert 'data-view="dashboard"' in nav and '>Nexora Estratégias</button>' in nav
