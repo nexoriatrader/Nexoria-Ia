@@ -2526,6 +2526,19 @@ function updateResultsPolling(){
 function go(v,panelMode){if(v==='robot-config'){setAutomationMode(panelMode||'strategies')}page(v);updateResultsPolling();window.scrollTo({top:0,behavior:'smooth'});if(v==='dashboard'){refreshDashboard();loadDemoOrders().catch(()=>{});loadDailyResults().catch(()=>{});}if(v==='manual-dashboard'){refreshManualPanelStatus();loadManualSignalsState();}if(v==='robot-config'){initAutomationWizard();setAutomationWizardStep(2);loadAutomationProfile();}if(v==='results'){loadDemoOrders();}if(v==='cataloger')loadCatalogerAssets();if(v==='account'){loadRobotAccess();loadBillingPlans()}}
 function fail(msg){$('error').textContent=msg||''}
 async function req(path,opts={}){const refreshAccess=['/api/autopilot/start','/api/cataloger/generate','/api/manual-signals/preview','/api/manual-signals/confirm'].includes(path.split('?')[0]);const r=await fetch(path,{credentials:'same-origin',...opts});let data;try{data=await r.json()}catch{throw Error('Resposta inválida do servidor')}if(refreshAccess&&(accessMode==='TRIAL_AVAILABLE'||r.status===403))await loadRobotAccess();if(!r.ok){const error=Error(data.detail||'Falha na conexão');error.status=r.status;throw error}return data}
+async function reqWithReadTimeout(path,timeoutMs=12000){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),timeoutMs);
+ try{return await req(path,{signal:controller.signal})}
+ catch(error){
+  if(controller.signal.aborted){
+   const timeoutError=Error('A consulta do estado demorou demais. Nenhum comando foi enviado.');
+   timeoutError.name='TimeoutError';
+   throw timeoutError;
+  }
+  throw error;
+ }finally{clearTimeout(timeout)}
+}
 function updateCatalogerMarketControls(){
  const market=$('catalogerMarket').value,granularity=$('catalogerGranularity'),lookback=$('catalogerLookback');
  if(market==='forex'){
@@ -3366,7 +3379,9 @@ async function toggleRobot(){
  button.disabled=true;
  button.textContent='CONFERINDO ESTADO DO ROBÔ…';
  try{
-  const currentStatus=await req('/api/status?panel_mode=strategies&fresh=true');
+  // This is a read-only preflight. A timeout fails closed; start/stop POSTs
+  // intentionally have no client-side timeout or automatic retry.
+  const currentStatus=await reqWithReadTimeout('/api/status?panel_mode=strategies&fresh=true');
   robotStatusConfirmed=true;
   activePanelMode=currentStatus.active_panel_mode||null;
   if(activePanelMode==='manual'||(currentStatus.running&&!activePanelMode)){
