@@ -1977,9 +1977,9 @@ body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,
       <strong id="robotNoticeTitle"></strong>
       <p id="robotNoticeText"></p>
       <div id="robotNoticeOptions" hidden>
-        <p>Para continuar, você pode ajustar seu Stop Loss nas configurações ou desativar esse limite (não recomendado: aumenta o risco). Você também pode iniciar uma nova sessão de risco DEMO. Isso reinicia o cálculo dos stops da sessão, mas NÃO apaga perdas, resultados nem altera o saldo da Deriv.</p>
-        <div class="actions"><button class="outline" type="button" onclick="go('robot-config','strategies')">AJUSTAR PROTEÇÕES DE ESTRATÉGIAS</button><button class="outline" type="button" onclick="resetRiskSession()">REINICIAR SESSÃO</button></div>
-        <p class="helper">O histórico oficial e o saldo Deriv não podem ser apagados pelo painel. Os limites de segurança permanecem ativos.</p>
+        <p>O Stop Win ou Stop Loss encerrou o ciclo atual. Se decidir começar outro ciclo, reinicie explicitamente a sessão de risco DEMO; os limites salvos voltarão a valer a partir do resultado da nova sessão. Isso NÃO apaga histórico, resultados nem altera o saldo da Deriv. Você pode revisar suas proteções antes de ligar novamente.</p>
+        <div class="actions"><button class="outline" type="button" onclick="go('robot-config','strategies')">REVISAR PROTEÇÕES</button><button class="outline" type="button" onclick="resetRiskSession()">REINICIAR SESSÃO PARA NOVO CICLO</button></div>
+        <p class="helper">O reinício só é permitido com o robô desligado e sem contratos pendentes ou incertos. Depois, clique em Ligar quando quiser iniciar o novo ciclo.</p>
       </div>
     </div>
     
@@ -2787,8 +2787,8 @@ function showRobotNotice(reason){
  const stopLoss=/stop\s*loss/i.test(reason);
  const stopWin=/stop\s*win/i.test(reason);
  title.textContent=stopLoss?'⚠️ Robô não iniciado — proteção Stop Loss':stopWin?'⚠️ Robô não iniciado — Stop Win':'⚠️ Não foi possível iniciar o robô';
- body.textContent=stopLoss?'O NEXORA bloqueou a ativação porque a próxima entrada poderia ultrapassar seu limite de perdas. Motivo: '+reason:reason;
- options.hidden=!stopLoss;
+ body.textContent=stopLoss?'O NEXORA encerrou o ciclo porque a próxima entrada poderia ultrapassar seu limite de perdas. Motivo: '+reason:stopWin?'O Stop Win foi atingido e o ciclo atual foi encerrado. Para começar outro ciclo, use a opção de reiniciar sessão abaixo. Motivo: '+reason:reason;
+ options.hidden=!(stopLoss||stopWin);
  box.hidden=false;
 }
 async function loadRiskSession(){
