@@ -675,8 +675,10 @@ def test_only_reference_control_card_is_visible_at_dashboard_entry():
                        "dashboardAccessCountdown", "balanceMetric", "realBalanceMetric",
                        "robotStartNotice", "robotNoticeTitle", "robotNoticeText"):
         assert 'id="' + element_id + '"' in card
+    assert 'class="dash-access-info"' in card
+    assert 'onclick="go(\'account\')"' in card
     for caption in ("NEXORA IA", "CONSULTANDO ESTADO DO ROBÔ…", "CONFIGURAR ESTRATÉGIAS",
-                    "Tempo disponível Robô", "Saldo conta DEMO", "Saldo conta REAL"):
+                    "Tempo restante", "Saldo conta DEMO", "Saldo conta REAL"):
         assert caption in card
     assert panel.count('id="robotButton"') == 1
     assert panel.count('id="nxNeoQuickStop"') == 1
@@ -687,6 +689,9 @@ def test_only_reference_control_card_is_visible_at_dashboard_entry():
     styles = HTML.split("</head>", 1)[0]
     marker = "/* NEXORA single-card dashboard: the existing control card"
     assert styles.count(marker) == 1
+    assert "/* Compact access strip" in styles
+    assert "flex-wrap:nowrap!important" in styles
+    assert "@media(max-width:380px)" in styles
     # Explicitly hide all superfluous cards, descriptions and navigation.
     for part in ("#dashboard.nx-calm-dashboard .nx-neo-command-brand,",
                  "#dashboard.nx-calm-dashboard .nx-neo-command-actions,",
