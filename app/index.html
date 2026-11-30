@@ -897,6 +897,12 @@ html,body{max-width:100%;overflow-x:clip}
 #cataloger .cataloger-tutorial-cta svg{width:18px;height:18px;flex:0 0 18px;color:#ff697a}
 #cataloger .cataloger-tutorial-open-icon{font-size:13px;opacity:.72}
 #cataloger .cataloger-tutorial-cta span:nth-child(2){min-width:0}
+#manual-dashboard .manual-tutorial-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:fit-content;max-width:100%;min-height:40px;margin:0 0 12px;padding:8px 12px;border:1px solid #a84657;border-radius:11px;background:linear-gradient(110deg,#542431b8,#311c2bb8);box-shadow:0 3px 10px #c4162c1a;color:#ffe8eb;font-size:12px;font-weight:750;line-height:1.25;text-align:center;text-decoration:none;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+#manual-dashboard .manual-tutorial-cta:hover{transform:translateY(-1px);border-color:#e45a6d;background:linear-gradient(110deg,#71303ebd,#432432bd)}
+#manual-dashboard .manual-tutorial-cta:focus-visible{outline:3px solid #ff9aa0;outline-offset:3px}
+#manual-dashboard .manual-tutorial-cta svg{width:18px;height:18px;flex:0 0 18px;color:#ff697a}
+#manual-dashboard .manual-tutorial-open-icon{font-size:13px;opacity:.72}
+#manual-dashboard .manual-tutorial-cta span:nth-child(2){min-width:0}
 #dashboard.nx-calm-dashboard .nx-neo-command-subtext{font-size:11px}
 #dashboard .nx-calm-activity{background:linear-gradient(145deg,#112d42,#0b1d2e);border:1px solid #34566d;border-radius:21px;padding:22px;box-shadow:0 7px 27px #0003}
 #dashboard .nx-calm-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -2482,6 +2488,11 @@ body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,
   </div>
 </section>
 <section id="manual-dashboard" class="hidden nx-manual-dashboard" aria-label="Painel Nexora Manual">
+  <a class="manual-tutorial-cta" href="https://youtu.be/PbK2DrVd-WM?is=KSvwhEXE6QrRHIRl" target="_blank" rel="noopener noreferrer" aria-label="Tutorial: Veja como usar Nexora Manual (abre em nova aba)" title="Abrir o tutorial no YouTube em uma nova aba">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5 6.2a3.1 3.1 0 0 0-2.2-2.2C19.4 3.5 12 3.5 12 3.5s-7.4 0-9.3.5A3.1 3.1 0 0 0 .5 6.2 32.1 32.1 0 0 0 0 12a32.1 32.1 0 0 0 .5 5.8 3.1 3.1 0 0 0 2.2 2.2c1.9.5 9.3.5 9.3.5s7.4 0 9.3-.5a3.1 3.1 0 0 0 2.2-2.2A32.1 32.1 0 0 0 24 12a32.1 32.1 0 0 0-.5-5.8ZM9.6 15.5v-7l6.2 3.5-6.2 3.5Z"/></svg>
+    <span>Tutorial Nexora Manual</span>
+    <span class="manual-tutorial-open-icon" aria-hidden="true">↗</span>
+  </a>
   <header class="manual-command" aria-labelledby="manualCommandTitle">
     <div class="manual-command-brand"><span class="manual-command-mark" aria-hidden="true">↗</span><div><span class="manual-command-kicker">PAINEL DE SINAIS</span><h1 id="manualCommandTitle" class="manual-command-title">Nexora Manual</h1><p id="manualPanelStatus" class="manual-panel-status" role="status" aria-live="polite">Consultando o estado dos painéis…</p></div></div>
     <div class="manual-command-actions"><span id="manualSignalsRunBadge" class="manual-run-badge" data-state="idle">PAUSADO</span><button class="manual-config-button" type="button" onclick="go('robot-config','manual')">⚙ Configurar</button></div>
