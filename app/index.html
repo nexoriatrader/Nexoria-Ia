@@ -1999,6 +1999,117 @@ body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,
  #app-home .app-home-header h1{grid-column:2/4;grid-row:2;font-size:18px;margin:0}
  #app-home .app-home-header p{grid-column:2/4;grid-row:3;font-size:11px;margin:0}
 }
+
+/* Public landing: compact layout aligned with the Nexora dashboard. */
+#welcome.lp{background:radial-gradient(ellipse at 80% 9%,#16425455,transparent 34%),linear-gradient(145deg,#081522,#091827 55%,#07111d)}
+#welcome .lp-nav{margin:10px 0 0;padding:10px 14px;border-color:#315974;border-radius:15px;background:#0e2335f5;box-shadow:0 7px 20px #0003}
+#welcome .lp-logo img{width:178px}
+#welcome .lp-links{gap:clamp(8px,1.3vw,18px)}
+#welcome .lp-links>a{font-size:12px}
+#welcome .lp-links .lp-signin,#welcome .lp-links .lp-nav-cta{border-radius:10px}
+#welcome .lp-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(22px,4vw,52px);min-height:0;padding:38px 12px 32px}
+#welcome .lp-hero-copy{min-width:0}
+#welcome .lp-eyebrow{margin-bottom:13px;padding:6px 9px;font-size:10px;letter-spacing:.08em;border-color:#315974;background:#123044}
+#welcome .lp-hero h1{font-size:clamp(32px,4.1vw,56px);letter-spacing:-.04em;line-height:1.1}
+#welcome .lp-hero h1 em{color:#f4c66a;background:none;-webkit-text-fill-color:currentColor}
+#welcome .lp-subtitle{font-size:clamp(14px,1.3vw,16px);line-height:1.6;margin-top:15px;color:#b5cbda}
+#welcome .lp-actions{gap:9px;margin-top:19px}
+#welcome .lp-button{min-height:46px;border-radius:11px;padding:10px 14px;font-size:13px}
+#welcome .lp-button-primary{box-shadow:none}
+#welcome .lp-button-outline{background:#153248;border-color:#3b6179}
+#welcome .lp-trial-note{font-size:12px;line-height:1.5;color:#a9c1d0;margin-top:10px}
+#welcome .lp-proof{gap:6px;margin-top:13px}
+#welcome .lp-proof span{border-radius:9px;padding:6px 8px;font-size:11px}
+#welcome .lp-visual-shell{padding:15px;border:1px solid #377b83;border-radius:19px;background:linear-gradient(145deg,#12384b,#0c2437);box-shadow:0 10px 30px #0003;min-width:0}
+#welcome .lp-visual-top{gap:8px;padding-bottom:10px}
+#welcome .lp-visual-brand{min-width:0;gap:7px;flex-wrap:wrap}
+#welcome .lp-visual-brand small{font-size:9px;letter-spacing:.07em}
+#welcome .lp-visual-heading{margin:13px 0 10px}
+#welcome .lp-visual-heading h2{font-size:clamp(19px,2.3vw,24px);margin-top:3px;line-height:1.2}
+#welcome .lp-visual-options{gap:7px}
+#welcome .lp-visual-option{grid-template-columns:35px minmax(0,1fr) 15px;gap:9px;padding:10px;border-color:#315974;border-radius:12px;background:linear-gradient(145deg,#102b43,#0b1d2e)}
+#welcome .lp-visual-option-icon{width:35px;height:35px;border-radius:10px}
+#welcome .lp-visual-option:nth-child(2) .lp-visual-option-icon,#welcome .lp-feature-card:nth-child(2) .lp-feature-icon{background:#16404a;border-color:#347280;color:#a8f1df}
+#welcome .lp-visual-option:nth-child(3) .lp-visual-option-icon,#welcome .lp-feature-card:nth-child(3) .lp-feature-icon{background:#123c36;border-color:#398a73;color:#a5f0cb}
+#welcome .lp-visual-option p{font-size:12px;line-height:1.4}
+#welcome .lp-visual-footer{margin-top:10px;padding-top:9px}
+#welcome .lp-visual-caption{margin-top:8px;color:#a0b7c8;font-size:11px}
+#welcome .lp-section,#welcome .lp-section#como-funciona{padding:28px 10px 10px}
+#welcome .lp-section-heading{gap:15px;margin-bottom:14px}
+#welcome .lp-section-kicker{margin-bottom:5px;font-size:10px;letter-spacing:.09em}
+#welcome .lp-section-title{font-size:clamp(23px,3vw,31px);line-height:1.2}
+#welcome .lp-section-intro{font-size:13px;color:#b1c7d5;line-height:1.5}
+#welcome .lp-feature-grid{gap:10px}
+#welcome .lp-feature-card{min-height:0;padding:16px;border:1px solid #315974;border-radius:17px;background:linear-gradient(145deg,#112d42,#0b1d2e);box-shadow:0 7px 23px #0003}
+#welcome .lp-feature-card:hover{transform:none;border-color:#527e92}
+#welcome .lp-feature-icon{width:38px;height:38px;border-radius:11px;background:#123448;border-color:#387692}
+#welcome .lp-feature-icon svg{width:21px;height:21px}
+#welcome .lp-feature-card h3{font-size:18px;margin:12px 0 5px}
+#welcome .lp-feature-card p{font-size:13px;color:#b0c6d5;line-height:1.55}
+#welcome .lp-feature-tag{max-width:100%;width:auto;align-self:flex-start;margin-top:12px;font-size:11px;white-space:normal}
+#welcome .lp-step{min-height:0;gap:10px;padding:13px;border-color:#315974;background:#102539;border-radius:13px}
+#welcome .lp-step h3{font-size:14px;margin:1px 0 5px}
+#welcome .lp-step p{font-size:12px;color:#a9c1d0;line-height:1.5}
+#welcome .lp-step-num{width:30px;height:30px;border-radius:9px}
+#welcome .lp-access-panel{padding:18px;border-color:#315974;border-radius:18px;background:linear-gradient(145deg,#112d42,#0b1d2e)}
+#welcome .lp-access-intro{margin-bottom:13px;text-align:left}
+#welcome .lp-plan-grid{gap:8px;max-width:none}
+#welcome .lp-plan{padding:12px;border-color:#315974;background:#0c2235;border-radius:12px}
+#welcome .lp-plan strong{margin:5px 0;font-size:24px;color:#f4c66a}
+#welcome .lp-plan p{font-size:12px}
+#welcome .lp-access-note{margin:12px 0 0;text-align:left;color:#b1c7d5;font-size:12px;line-height:1.55}
+#welcome .lp-faq-list{max-width:none;gap:7px}
+#welcome .lp-faq-list details{border-color:#315974;background:#102539;border-radius:12px}
+#welcome .lp-faq-list summary{min-height:44px;padding:11px 14px;font-size:13px}
+#welcome .lp-faq-list details p{font-size:13px;color:#b5cbda;line-height:1.6}
+#welcome .lp-strip{margin:22px 10px 10px;padding:8px;border-color:#315974;border-radius:13px}
+#welcome .lp-final{margin:15px 10px 0;padding:18px;border-radius:16px}
+#welcome .lp-final h2{font-size:clamp(22px,3vw,30px)}
+#welcome .lp-disclaimer{margin:15px 10px 0;padding:13px 12px;border:1px solid #806b41;border-radius:12px;background:#2b271f;color:#f0dcae;font-size:12px;line-height:1.6;text-align:left}
+@media(max-width:760px){
+ #welcome .lp-nav{gap:8px;padding:9px 10px}
+ #welcome .lp-logo img{width:140px}
+ #welcome .lp-hero{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 4px 16px}
+ #welcome .lp-hero h1{font-size:clamp(29px,7.2vw,44px)}
+ #welcome .lp-visual-shell{max-width:none}
+ #welcome .lp-section,#welcome .lp-section#como-funciona{padding:24px 3px 8px}
+ #welcome .lp-section-intro{margin-top:6px}
+ #welcome .lp-feature-card{padding:13px}
+ #welcome .lp-feature-card h3{margin-top:8px}
+ #welcome .lp-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #welcome .lp-final{gap:12px}
+}
+@media(max-width:540px){
+ #welcome .lp-logo img{width:112px}
+ #welcome .lp-links{gap:5px}
+ #welcome .lp-links .lp-signin,#welcome .lp-links .lp-nav-cta{padding:8px;font-size:11px}
+ #welcome .lp-hero h1{font-size:clamp(27px,7.4vw,38px)}
+ #welcome .lp-eyebrow{font-size:9px;letter-spacing:.03em}
+ #welcome .lp-subtitle{margin-top:10px;font-size:14px}
+ #welcome .lp-actions{margin-top:14px}
+ #welcome .lp-proof{justify-content:flex-start}
+ #welcome .lp-visual-shell{padding:12px;border-radius:15px}
+ #welcome .lp-visual-heading{margin:10px 0 8px}
+ #welcome .lp-visual-heading h2 br,#welcome .lp-section-title br,#welcome .lp-final h2 br{display:none}
+ #welcome .lp-visual-heading h2 span,#welcome .lp-final h2 strong{display:inline-block}
+ #welcome .lp-visual-footer{flex-direction:row;align-items:center;flex-wrap:wrap}
+ #welcome .lp-feature-card{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:10px;row-gap:5px}
+ #welcome .lp-feature-top{display:contents}
+ #welcome .lp-feature-icon{grid-column:1;grid-row:1/3;width:36px;height:36px}
+ #welcome .lp-feature-index{grid-column:2;grid-row:1}
+ #welcome .lp-feature-card h3{grid-column:2;grid-row:2;margin:0;font-size:16px}
+ #welcome .lp-feature-card p{grid-column:1/-1}
+ #welcome .lp-feature-tag{grid-column:1/-1;justify-self:start;margin-top:3px}
+ #welcome .lp-steps{grid-template-columns:1fr}
+ #welcome .lp-access-panel{padding:13px}
+ #welcome .lp-plan-grid{grid-template-columns:minmax(0,1fr);max-width:none}
+ #welcome .lp-plan{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:3px 9px;padding:10px 12px}
+ #welcome .lp-plan span{grid-column:1;grid-row:1;font-size:14px}
+ #welcome .lp-plan strong{grid-column:2;grid-row:1/3;margin:0;font-size:21px}
+ #welcome .lp-plan p{grid-column:1;grid-row:2}
+ #welcome .lp-strip{margin:16px 3px 8px}
+ #welcome .lp-final,#welcome .lp-disclaimer{margin-inline:3px}
+}
 </style>
 </head>
 <body>
