@@ -649,6 +649,71 @@ html,body{max-width:100%;overflow-x:clip}
  #account .account-plans-grid .account-plan p{display:none}
 }
 @media(max-width:480px){#account .account-profile-card{padding:18px 16px}.account-profile-top{gap:11px}.account-profile-avatar{width:48px;height:48px;font-size:27px}.account-broker-status{margin-left:59px;font-size:10px}.account-referral-copy{flex-direction:column}.account-referral-copy button{min-height:44px}.account-access-indicator{font-size:9px}}
+
+/* Compact account layout v2: presentation only; existing account actions unchanged. */
+#account{max-width:800px;margin:0 auto;padding-top:8px;min-width:0}
+#account:not(.hidden){display:flex;flex-direction:column;align-items:stretch;gap:12px}
+#account>.account-page-heading,#account>.account-access-card,#account>.account-plans-section,#account>.account-referral-card,#account>.account-profile-card{margin:0;order:initial;min-width:0}
+#account .account-page-heading{padding:2px 2px 3px}
+#account .account-page-heading h1{font-size:clamp(23px,4vw,29px);line-height:1.15}
+#account .account-page-heading p{font-size:12px;margin-top:4px}
+#account>.card,#account>.account-plans-section{border:1px solid #315974;border-radius:18px;padding:16px 18px;background:linear-gradient(145deg,#112d42,#0b1d2e);box-shadow:0 7px 23px #0003}
+#account .account-eyebrow{font-size:10px;letter-spacing:.1em}
+#account .account-card-header{gap:8px}
+#account .account-card-header .surface-heading{font-size:16px;line-height:1.25;margin:3px 0 0}
+#account>.account-access-card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:5px;background:linear-gradient(130deg,#12384b,#0c2437);border-color:#396578}
+#account .account-access-card .account-card-header{display:block;align-self:center}
+#account .account-access-indicator{display:block;font-size:9px;margin-top:5px}
+#account .account-access-time{align-self:center;text-align:right;font-size:clamp(22px,5vw,34px);line-height:1.15;letter-spacing:-.04em;margin:0;white-space:nowrap}
+#account #robotAccessInfo{grid-column:1/-1;font-size:12px;line-height:1.4;margin:0}
+#account .account-access-note{grid-column:1/-1;font-size:11px;line-height:1.45;margin:3px 0 0;padding-top:7px}
+#account .account-plans-title h2{font-size:18px;line-height:1.25}
+#account .account-plans-title .eyebrow,#account .account-plans-title p,#account .account-plans-swipe-hint{display:none}
+#account .account-plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 0;padding:0;overflow:visible;scroll-snap-type:none}
+#account .account-plans-grid>.account-plan{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;align-content:start;min-height:0;width:auto;max-width:none;padding:12px;border-radius:12px;scroll-snap-align:none}
+#account .account-plan-name{font-size:10px;letter-spacing:.08em}
+#account .account-plan h3{font-size:16px;line-height:1.2;margin:0}
+#account .account-plan-price{font-size:24px;line-height:1.2;letter-spacing:-.035em}
+#account .account-plan-price small{font-size:12px}
+#account .account-plans-grid .account-plan p{display:none}
+#account .account-plan-checkout{min-height:44px;transform:none;margin:4px 0 0;padding:7px 9px;font-size:11px;line-height:1.2;white-space:normal}
+#account .account-plans-note{font-size:11px;line-height:1.45;margin:9px 0 0;overflow-wrap:anywhere}
+#account .account-referral-card>.muted{font-size:12px;line-height:1.45;margin:6px 0 0}
+#account .account-referral-gift{padding:5px 8px;font-size:11px}
+#account .account-referral-field{margin-top:10px}
+#account .account-referral-field label{font-size:11px;margin-bottom:5px}
+#account .account-referral-copy{display:flex;flex-direction:row;gap:7px}
+#account .account-referral-copy input{min-width:0;min-height:44px;width:0;font-size:12px;padding:8px}
+#account .account-referral-copy button{min-height:44px;font-size:11px;padding:8px 10px}
+#account .account-referral-summary{margin:8px 0 0;font-size:11px;line-height:1.4}
+#account .account-profile-top{gap:10px;flex-wrap:nowrap}
+#account .account-profile-avatar{width:42px;height:42px;border-radius:12px;font-size:23px}
+#account .account-profile-identity{gap:2px}
+#account .account-profile-identity strong{font-size:18px;line-height:1.25}
+#account .account-identity-hint{font-size:11px}
+#account .account-profile-bottom{margin-top:10px;padding-top:10px;gap:8px}
+#account .account-broker-info{min-width:0}
+#account .account-broker-info strong{font-size:12px;line-height:1.35}
+#account .account-disconnect{min-height:44px;padding:8px 10px;font-size:11px;flex:none}
+#account button:focus-visible,#account input:focus-visible{outline:2px solid #90d6f4;outline-offset:2px}
+@media(max-width:700px){
+ #account:not(.hidden){gap:10px}
+ #account>.card,#account>.account-plans-section{padding:12px 13px;border-radius:15px}
+ #account .account-plans-grid{grid-template-columns:minmax(0,1fr);gap:7px}
+ #account .account-plans-grid>.account-plan{grid-template-columns:minmax(65px,1fr) minmax(65px,auto) minmax(92px,auto);grid-template-rows:auto auto;column-gap:8px;row-gap:2px;align-items:center;padding:8px 9px}
+ #account .account-plan-name{grid-column:1;grid-row:1;font-size:9px;letter-spacing:.05em}
+ #account .account-plan h3{grid-column:1;grid-row:2;font-size:15px}
+ #account .account-plan-price{grid-column:2;grid-row:1/3;font-size:19px;white-space:nowrap}
+ #account .account-plan-price small{font-size:10px}
+ #account .account-plan-checkout{grid-column:3;grid-row:1/3;margin:0;min-width:0;padding:7px 6px;font-size:10px}
+}
+@media(max-width:350px){
+ #account .account-plans-grid>.account-plan{grid-template-columns:minmax(0,1fr) auto;gap:4px 7px}
+ #account .account-plan-checkout{grid-column:1/-1;grid-row:3}
+ #account>.account-access-card{column-gap:7px}
+ #account .account-access-time{font-size:21px}
+ #account .account-card-header .surface-heading{font-size:14px}
+}
 </style><style>
 /* Dedicated robot-configuration page, separate from the dashboard */
 .robot-config-page-heading{gap:16px;flex-wrap:wrap}
@@ -2541,27 +2606,11 @@ body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,
 
 <section id="account" class="hidden">
   <div class="section-heading account-page-heading"><div><div class="eyebrow">PERFIL E ASSINATURA</div><h1>Minha conta</h1><p>Gerencie seu acesso, suas indicações e conheça os planos do NEXORA.</p></div></div>
-  <div class="card account-profile-card">
-    <div class="account-profile-top">
-      <div class="account-profile-avatar" aria-hidden="true">N</div>
-      <div class="account-profile-identity"><span class="account-eyebrow">MEU ID NEXORA</span><strong id="accountUserId">—</strong><span class="account-identity-hint">Identificação exclusiva da sua conta</span></div>
-    </div>
-    <div class="account-profile-bottom">
-      <div class="account-broker-info"><span class="account-eyebrow">STATUS DA CONEXÃO</span><strong><span class="dot" aria-hidden="true"></span> CORRETORA CONECTADA</strong></div>
-      <button class="outline account-disconnect" type="button" onclick="logout()">DESCONECTAR</button>
-    </div>
-  </div>
   <div class="card account-access-card">
     <div class="account-card-header"><div><div class="account-eyebrow">SUA ASSINATURA</div><div class="surface-heading">Acesso ao robô</div></div><span class="account-access-indicator">TEMPO RESTANTE</span></div>
     <div class="account-access-time" id="robotAccessCountdown" aria-live="off">--:--:--</div>
     <p class="muted" id="robotAccessInfo">Consultando o período de acesso...</p>
     <p class="account-access-note">A validade controla apenas novas entradas. Contratos já comprados continuam até a liquidação pela corretora.</p>
-  </div>
-  <div class="card account-referral-card">
-    <div class="account-card-header"><div><div class="account-eyebrow">CONVIDE E GANHE</div><div class="surface-heading">Indique e ganhe +24 horas</div></div><span class="account-referral-gift" aria-hidden="true">+24h</span></div>
-    <p class="muted">Compartilhe seu link exclusivo. Cada indicação válida adiciona mais 24 horas de acesso.</p>
-    <div class="account-referral-field"><label for="referralLink">Seu link exclusivo</label><div class="account-referral-copy"><input readonly id="referralLink" value="—" aria-label="Seu link de indicação"><button class="outline" type="button" onclick="copyMyReferral()">COPIAR LINK</button></div></div>
-    <p class="account-referral-summary" id="referralSummary">Consultando indicações...</p>
   </div>
   <section class="account-plans-section" aria-labelledby="accountPlansHeading">
     <div class="account-plans-title"><div><div class="eyebrow">MAIS TEMPO COM O NEXORA</div><h2 id="accountPlansHeading">Planos de acesso</h2><p>Escolha o período que melhor combina com você.</p></div></div>
@@ -2577,6 +2626,22 @@ body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,
       <button id="accountCheckoutRefresh" type="button" class="outline hidden" onclick="refreshStripeCheckoutStatus()">VERIFICAR CONFIRMAÇÃO</button>
     </div>
   </section>
+  <div class="card account-referral-card">
+    <div class="account-card-header"><div><div class="account-eyebrow">CONVIDE E GANHE</div><div class="surface-heading">Indique e ganhe +24 horas</div></div><span class="account-referral-gift" aria-hidden="true">+24h</span></div>
+    <p class="muted">Compartilhe seu link exclusivo. Cada indicação válida adiciona mais 24 horas de acesso.</p>
+    <div class="account-referral-field"><label for="referralLink">Seu link exclusivo</label><div class="account-referral-copy"><input readonly id="referralLink" value="—" aria-label="Seu link de indicação"><button class="outline" type="button" onclick="copyMyReferral()">COPIAR LINK</button></div></div>
+    <p class="account-referral-summary" id="referralSummary">Consultando indicações...</p>
+  </div>
+  <div class="card account-profile-card">
+    <div class="account-profile-top">
+      <div class="account-profile-avatar" aria-hidden="true">N</div>
+      <div class="account-profile-identity"><span class="account-eyebrow">MEU ID NEXORA</span><strong id="accountUserId">—</strong><span class="account-identity-hint">Identificação exclusiva da sua conta</span></div>
+    </div>
+    <div class="account-profile-bottom">
+      <div class="account-broker-info"><span class="account-eyebrow">STATUS DA CONEXÃO</span><strong><span class="dot" aria-hidden="true"></span> CORRETORA CONECTADA</strong></div>
+      <button class="outline account-disconnect" type="button" onclick="logout()">DESCONECTAR</button>
+    </div>
+  </div>
 </section>
 
 <p id="error" class="alert" role="alert"></p>
