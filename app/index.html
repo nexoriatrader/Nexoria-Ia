@@ -1962,6 +1962,21 @@ body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,
 @media(max-width:600px){.auth-guide-page{padding:18px 2px 32px}.auth-guide-brand{margin-bottom:14px}.auth-guide-brand img{width:130px}.auth-guide-card{padding:22px 17px;border-radius:21px}.auth-guide-intro{font-size:13px}.auth-guide-step{gap:11px;padding:12px}.auth-guide-actions{grid-template-columns:1fr}.auth-guide-primary,.auth-guide-secondary{min-height:50px}#app-home.app-home-page{padding:13px 0 28px}#app-home .app-home-header{align-items:flex-start;flex-direction:column;gap:13px;padding:17px 16px;border-radius:19px}#app-home .app-home-header-main{gap:11px}#app-home .app-home-mark{width:45px;height:45px;flex-basis:45px;border-radius:13px;font-size:23px}#app-home .app-home-header h1{font-size:clamp(22px,6vw,28px)}#app-home .app-home-header p{font-size:11px}#app-home .app-home-connected{padding:8px 10px}#app-home .app-home-grid{gap:9px}#app-home .app-home-card{min-height:169px;padding:14px;border-radius:17px}#app-home .app-home-card-top{margin-bottom:10px}#app-home .app-home-card-icon{width:37px;height:37px;border-radius:11px}#app-home .app-home-card-icon svg{width:20px;height:20px}#app-home .app-home-card-index{padding:5px 7px;font-size:7px;letter-spacing:.06em}#app-home .app-home-card>strong{font-size:14px}#app-home .app-home-card>p{font-size:9px;line-height:1.45}#app-home .app-home-card-link{padding-top:9px;font-size:9px}#app-home .app-home-card-link b{width:23px;height:23px;font-size:13px}#app-home .app-home-safety{padding:10px 12px;font-size:9px}body:has(#app-home:not(.hidden)) .nexora-logo-only{padding:7px 0 10px}body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(126px,38vw,158px)}.top-access-summary{gap:6px}.top-access-time{min-width:72px;padding:5px 7px}.top-access-time-label{font-size:6px}#topAccessCountdown{font-size:9px}.top-account-button{min-height:34px;gap:5px;padding:7px 8px;font-size:9px}.top-account-button svg{width:13px;height:13px}}
 @media(max-width:350px){#app-home .app-home-grid{grid-template-columns:1fr}#app-home .app-home-card{min-height:146px}}
 @media(prefers-reduced-motion:reduce){.auth-guide-primary,.auth-guide-secondary,.app-home-card{transition:none}.auth-guide-primary:hover,.auth-guide-secondary:hover,.app-home-card:hover{transform:none}}
+
+/* Home card actions: independent navigation and tutorial controls. */
+#app-home .app-home-card{cursor:default;min-height:0}
+#app-home .app-home-card:hover{transform:none}
+#app-home .app-home-card>p{font-size:12px;line-height:1.5}
+#app-home .app-home-actions{display:grid;gap:7px;margin-top:auto;padding-top:14px;min-width:0}
+#app-home .app-home-access,#app-home .app-home-tutorial{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;width:100%;min-width:0;padding:8px;border:1px solid #347280;border-radius:10px;background:#16404a;color:#d8fff5;font-size:11px;font-weight:800;line-height:1.25;text-align:center;text-decoration:none;white-space:normal}
+#app-home .app-home-access span:first-child,#app-home .app-home-tutorial span{min-width:0;overflow-wrap:break-word}
+#app-home .app-home-access span:last-child{flex:none;font-size:15px}
+#app-home .app-home-access:hover{background:#20545e;border-color:#75b7bd}
+#app-home .app-home-tutorial{border-color:#a84657;background:linear-gradient(110deg,#542431b8,#311c2bb8);color:#ffe8eb;font-weight:750}
+#app-home .app-home-tutorial svg{width:16px;height:16px;flex:0 0 16px;color:#ff697a}
+#app-home .app-home-tutorial:hover{border-color:#e45a6d;background:linear-gradient(110deg,#71303ebd,#432432bd)}
+#app-home .app-home-access:focus-visible,#app-home .app-home-tutorial:focus-visible{outline:2px solid #8edce8;outline-offset:2px}
+@media(max-width:600px){#app-home .app-home-card{padding:12px}#app-home .app-home-card>p{font-size:11px}#app-home .app-home-actions{gap:6px;padding-top:12px}#app-home .app-home-access,#app-home .app-home-tutorial{padding:7px 5px;font-size:10px}}
 </style>
 </head>
 <body>
@@ -2104,22 +2119,37 @@ body:has(#app-home:not(.hidden)) .nexora-logo-only .brand img{width:clamp(155px,
       <span class="app-home-connected"><i aria-hidden="true"></i> Deriv conectada</span>
     </header>
     <div class="app-home-grid" aria-label="Quatro opções do Nexora">
-      <button class="app-home-card" type="button" onclick="go('dashboard')">
+      <article class="app-home-card">
         <span class="app-home-card-top"><span class="app-home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M6 15l4-5 3 3 5-7"/><path d="M15 6h3v3"/></svg></span><span class="app-home-card-index">01 · AUTOMATIZAR</span></span>
-        <strong>Nexora Estratégias</strong><p>Deixe o painel buscar oportunidades conforme as estratégias configuradas.</p><span class="app-home-card-link">Abrir Estratégias <b aria-hidden="true">↗</b></span>
-      </button>
-      <button class="app-home-card" type="button" onclick="go('manual-dashboard')">
+        <strong>Nexora Estratégias</strong><p>O robô busca e executa ordens na corretora conforme a estratégia estabelecida.</p>
+        <div class="app-home-actions">
+          <button class="app-home-access" type="button" onclick="go('dashboard')"><span>Acessar Robô Estratégias</span><span aria-hidden="true">↗</span></button>
+          <a class="app-home-tutorial" href="https://youtu.be/6RIZoUujPhc?feature=shared" target="_blank" rel="noopener noreferrer" aria-label="Veja como usar Nexora Estratégias — tutorial no YouTube (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5 6.2a3.1 3.1 0 0 0-2.2-2.2C19.4 3.5 12 3.5 12 3.5s-7.4 0-9.3.5A3.1 3.1 0 0 0 .5 6.2 32.1 32.1 0 0 0 0 12a32.1 32.1 0 0 0 .5 5.8 3.1 3.1 0 0 0 2.2 2.2c1.9.5 9.3.5 9.3.5s7.4 0 9.3-.5a3.1 3.1 0 0 0 2.2-2.2A32.1 32.1 0 0 0 24 12a32.1 32.1 0 0 0-.5-5.8ZM9.6 15.5v-7l6.2 3.5-6.2 3.5Z"/></svg><span>Veja como usar · Tutorial</span></a>
+        </div>
+      </article>
+      <article class="app-home-card">
         <span class="app-home-card-top"><span class="app-home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l3 3v13H4V4z"/><path d="M8 11h8M8 15h8M8 8h3"/></svg></span><span class="app-home-card-index">02 · AGENDAR</span></span>
-        <strong>Nexora Manual · Sinais</strong><p>Revise e agende sua própria lista de sinais para operar.</p><span class="app-home-card-link">Abrir painel de Sinais <b aria-hidden="true">↗</b></span>
-      </button>
-      <button class="app-home-card" type="button" onclick="go('cataloger')">
+        <strong>Nexora Manual · Sinais</strong><p>O robô executa os sinais que você agenda nele.</p>
+        <div class="app-home-actions">
+          <button class="app-home-access" type="button" onclick="go('manual-dashboard')"><span>Acessar Robô Manual</span><span aria-hidden="true">↗</span></button>
+          <a class="app-home-tutorial" href="https://youtu.be/PbK2DrVd-WM?is=KSvwhEXE6QrRHIRl" target="_blank" rel="noopener noreferrer" aria-label="Veja como usar Nexora Manual — tutorial no YouTube (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5 6.2a3.1 3.1 0 0 0-2.2-2.2C19.4 3.5 12 3.5 12 3.5s-7.4 0-9.3.5A3.1 3.1 0 0 0 .5 6.2 32.1 32.1 0 0 0 0 12a32.1 32.1 0 0 0 .5 5.8 3.1 3.1 0 0 0 2.2 2.2c1.9.5 9.3.5 9.3.5s7.4 0 9.3-.5a3.1 3.1 0 0 0 2.2-2.2A32.1 32.1 0 0 0 24 12a32.1 32.1 0 0 0-.5-5.8ZM9.6 15.5v-7l6.2 3.5-6.2 3.5Z"/></svg><span>Veja como usar · Tutorial</span></a>
+        </div>
+      </article>
+      <article class="app-home-card">
         <span class="app-home-card-top"><span class="app-home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-7"/><circle cx="7" cy="15" r="1"/><circle cx="11" cy="11" r="1"/><circle cx="14" cy="13" r="1"/></svg></span><span class="app-home-card-index">03 · ANALISAR</span></span>
-        <strong>Catalogador</strong><p>Analise o mercado e prepare listas candidatas de sinais.</p><span class="app-home-card-link">Abrir Catalogador <b aria-hidden="true">↗</b></span>
-      </button>
-      <button class="app-home-card" type="button" onclick="go('results')">
+        <strong>Nexora Catalogador</strong><p>Gere seus próprios sinais com o Catalogador Nexora.</p>
+        <div class="app-home-actions">
+          <button class="app-home-access" type="button" onclick="go('cataloger')"><span>Acessar Catalogador</span><span aria-hidden="true">↗</span></button>
+          <a class="app-home-tutorial" href="https://youtu.be/1Kl1BfWjCPU?is=K4CUHDybK9vGbTHC" target="_blank" rel="noopener noreferrer" aria-label="Veja como usar Nexora Catalogador — tutorial no YouTube (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5 6.2a3.1 3.1 0 0 0-2.2-2.2C19.4 3.5 12 3.5 12 3.5s-7.4 0-9.3.5A3.1 3.1 0 0 0 .5 6.2 32.1 32.1 0 0 0 0 12a32.1 32.1 0 0 0 .5 5.8 3.1 3.1 0 0 0 2.2 2.2c1.9.5 9.3.5 9.3.5s7.4 0 9.3-.5a3.1 3.1 0 0 0 2.2-2.2A32.1 32.1 0 0 0 24 12a32.1 32.1 0 0 0-.5-5.8ZM9.6 15.5v-7l6.2 3.5-6.2 3.5Z"/></svg><span>Veja como usar · Tutorial</span></a>
+        </div>
+      </article>
+      <article class="app-home-card">
         <span class="app-home-card-top"><span class="app-home-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><span class="app-home-card-index">04 · ACOMPANHAR</span></span>
-        <strong>Resultados</strong><p>Confira o histórico de contratos e as operações registradas.</p><span class="app-home-card-link">Ver resultados <b aria-hidden="true">↗</b></span>
-      </button>
+        <strong>Nexora Resultados</strong><p>Acompanhe todos os resultados que o robô Nexora executou.</p>
+        <div class="app-home-actions">
+          <button class="app-home-access" type="button" onclick="go('results')"><span>Ver resultados</span><span aria-hidden="true">↗</span></button>
+        </div>
+      </article>
     </div>
     <p class="app-home-safety"><span aria-hidden="true">◇</span> Escolha e configure com calma. Estratégias, análises e sinais não garantem resultados; operações em conta REAL envolvem risco de perda.</p>
   </div>
